@@ -412,6 +412,7 @@ Estas decisiones son propuestas de este SDD, no vienen del cuestionario:
 3. **Permisos derivados:** eliminar clientes y consultar la bitácora solo para el administrador; confirmar y cancelar ventas para vendedor y administrador.
 4. **Estructura de rutas** con `.htaccess` en la raíz y núcleo compartido dentro de `04_API_REST`.
 5. **Preguntas abiertas para el docente (si da tiempo):** si el `.xlsx` de matrices puede sustituirse por `.md`, y si se acepta un diagrama de coreografía sin implementación.
+6. **Versión de `firebase/php-jwt`.** Se exige `^7.0` en lugar de `^6.x`. La rama 6 está afectada por el aviso `PKSA-y2cr-5h3j-g3ys` (`CVE-2025-45769`, "weak encryption", estado disputado en NVD), y desde Composer 2.9 esa versión queda bloqueada al instalar sin `composer.lock`. Se descartó la alternativa de añadir el aviso a `config.audit.ignore`: silencia la comprobación para todo el proyecto y `config.audit` está deprecado en Composer 2.10+. La API usada (`JWT::encode($payload, $clave, 'HS256')` y `JWT::decode($jwt, new Key($clave, 'HS256'))`) es la misma en ambas ramas. El `composer.lock` se versiona para que la instalación sea reproducible.
 
 ## 20. Declaración de uso de IA
 

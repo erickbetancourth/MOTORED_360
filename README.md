@@ -26,6 +26,9 @@ un cliente de consola en Python consume las tres.
 | Python | 3.10 o superior, con `requests` y `zeep` (solo para el cliente, fase 7) |
 | Postman | Para las pruebas manuales |
 
+Versiones verificadas en Windows (30 de noviembre de 2026): XAMPP con **PHP 8.5.12** y
+**Composer 2.11.3**. La instalación se probó con esas versiones.
+
 ## Instalación
 
 1. Clonar el repositorio dentro de `htdocs` con el nombre `motored360`:
@@ -41,6 +44,10 @@ un cliente de consola en Python consume las tres.
    cd motored360
    composer install
    ```
+
+   El `composer.lock` sí se versiona: fija las versiones exactas para que la instalación
+   sea reproducible en cualquier máquina. Por eso se usa `composer install` y no
+   `composer update`.
 
 3. Crear la configuración local a partir del ejemplo y rellenar los valores reales:
 

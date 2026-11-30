@@ -12,6 +12,10 @@ Formato: Keep a Changelog. Versiones: 0.<fase>.0 al cerrar cada fase.
 - Fase 0: READMEs de `04_API_REST`, `05_API_SOAP` y `06_APLICACION_CLIENTE`, y `README.md` inicial con requisitos, instalación, estructura y declaración de uso de IA.
 - Fase 0: plantilla `10_BITACORA/seguimiento_equipo.xlsx` con las hojas de bitácora individual, bitácora grupal y actas (Fase 0, D).
 
+### Cambiado
+- Fase 0: `firebase/php-jwt` pasa de `^6.10` a `^7.0` en lugar de silenciar el aviso `PKSA-y2cr-5h3j-g3ys` (`CVE-2025-45769`) con `config.audit.ignore`. Decisión registrada en el SDD, sección 19.
+- Fase 0: `README.md` documenta las versiones verificadas (PHP 8.5.12 y Composer 2.11.3) y que el `composer.lock` se versiona.
+
 ### Corregido
 - Fase 0: `docs/SDD.md` recupera su nombre correcto (tenía un espacio antes de la extensión).
 

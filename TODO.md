@@ -18,7 +18,7 @@ Cada fase solo depende de fases anteriores (SDD, sección 14). Marcar con `[x]` 
 - [x] F0-01.2 Proteger la rama `main` (cambios solo por pull request)
 - [x] F0-01.3 Definir las ramas base: `modulo/seguridad`, `modulo/motos`, `modulo/clientes`, `modulo/ventas`, `modulo/mantenimiento`, `modulo/integracion`, `modulo/cliente` y `docs/...`
   - _Acordado: cada rama se crea al abrir su módulo, no todas por adelantado._
-- [ ] F0-01.4 Dar acceso de escritura a los 5 integrantes
+- [x] F0-01.4 Dar acceso de escritura a los 5 integrantes
 - [x] F0-01.5 Acordar la convención de commits (español, imperativo, mensajes claros)
   - _Documentada en la sección "Convención de commits" del `README.md`._
 
@@ -53,11 +53,15 @@ Cada fase solo depende de fases anteriores (SDD, sección 14). Marcar con `[x]` 
   - `api/` e `integracion/` usan `index.php`; `soap/` usa `servicio.php`, el nombre que fija el SDD para la fase 5, para no cambiar el `.htaccess` después.
 
 ### F0-06 Verificación del entorno (P)
-- [ ] F0-06.1 Clonar el repositorio dentro de `htdocs/motored360` en Windows con XAMPP
-- [ ] F0-06.2 Confirmar que Apache y MariaDB arrancan en XAMPP
-- [ ] F0-06.3 Ejecutar `composer install` y comprobar que existe `vendor/`
-- [ ] F0-06.4 Probar en Postman `GET /motored360/api/`, `/soap/` y `/integracion/` (las tres deben responder)
-- [ ] F0-06.5 Enviar una petición con cabecera `Authorization: Bearer prueba` y confirmar que PHP la recibe (`$_SERVER['HTTP_AUTHORIZATION']`)
+- [x] F0-06.1 Clonar el repositorio dentro de `htdocs/motored360` en Windows con XAMPP
+- [x] F0-06.2 Confirmar que Apache y MariaDB arrancan en XAMPP
+  - _Verificado con XAMPP, PHP 8.5.12 y Composer 2.11.3._
+- [x] F0-06.3 Ejecutar `composer install` y comprobar que existe `vendor/`
+  - _Falló primero por el aviso `PKSA-y2cr-5h3j-g3ys`; se resolvió subiendo `firebase/php-jwt` a `^7.0` (SDD, sección 19). Falta subir el `composer.lock` generado en Windows._
+- [x] F0-06.4 Probar en Postman `GET /motored360/api/`, `/soap/` y `/integracion/` (las tres deben responder)
+  - _Las tres respondieron con su JSON de servicio en estado `ok`._
+- [x] F0-06.5 Enviar una petición con cabecera `Authorization: Bearer prueba` y confirmar que PHP la recibe (`$_SERVER['HTTP_AUTHORIZATION']`)
+  - _Respuesta con `"autenticacion": "presente"`: la regla del `.htaccess` funciona en XAMPP._
 - [x] F0-06.6 Repetir el clonado en Linux (entorno de construcción) y confirmar que funciona igual
   - _No aplica como prueba funcional: por acuerdo del equipo, Linux solo construye y corrige; la validación es en Windows._
 - [x] F0-06.7 Anotar cualquier diferencia de rutas entre Windows y Linux en el README
@@ -69,6 +73,7 @@ Cada fase solo depende de fases anteriores (SDD, sección 14). Marcar con `[x]` 
 - [x] F0-07.2 Crear `10_BITACORA/seguimiento_equipo.xlsx` con las hojas de bitácora individual, bitácora grupal y actas
   - _Plantilla con cabeceras, formato y fila fija; las filas las llena el equipo (F0-07.3)._
 - [ ] F0-07.3 Registrar la primera entrada de bitácora de cada integrante
+  - _Registradas las de Heiller, Erick y Ana Catalina; faltan Erika Dahiana y Carlos Mario._
 - [ ] F0-07.4 Cada integrante hace al menos un commit propio (por ejemplo, su primera entrada de bitácora)
 
 ### F0-08 Cierre de la fase (L)
