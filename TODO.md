@@ -1,0 +1,93 @@
+# TODO – MOTORED 360
+
+Cada fase solo depende de fases anteriores (SDD, sección 14). Marcar con `[x]` al terminar y registrar en `CHANGELOG.md`.
+
+**Fase en curso:** Fase 0 – Gobierno y andamiaje
+**Depende de:** ninguna
+**Responsables:** SDD y logística (L), Construcción con agentes de IA (C), Pruebas (P), Documentación (D)
+
+---
+
+## Fase 0 – Gobierno y andamiaje
+
+**Objetivo:** dejar el repositorio listo para que cualquier integrante lo clone dentro de `htdocs` y Apache responda en las tres rutas del proyecto.
+
+### F0-01 Repositorio y control de versiones (L)
+- [x] F0-01.1 Crear el repositorio público `MOTORED_360` en GitHub
+  - `https://github.com/erickbetancourth/MOTORED_360`
+- [x] F0-01.2 Proteger la rama `main` (cambios solo por pull request)
+- [x] F0-01.3 Definir las ramas base: `modulo/seguridad`, `modulo/motos`, `modulo/clientes`, `modulo/ventas`, `modulo/mantenimiento`, `modulo/integracion`, `modulo/cliente` y `docs/...`
+  - _Acordado: cada rama se crea al abrir su módulo, no todas por adelantado._
+- [ ] F0-01.4 Dar acceso de escritura a los 5 integrantes
+- [x] F0-01.5 Acordar la convención de commits (español, imperativo, mensajes claros)
+  - _Documentada en la sección "Convención de commits" del `README.md`._
+
+### F0-02 Archivos de gobierno (L, D)
+- [x] F0-02.1 Agregar `docs/SDD.md` (exportado del SDD v1.0)
+- [x] F0-02.2 Agregar `AGENTS.md` en la raíz
+- [x] F0-02.3 Agregar `TODO.md` en la raíz (este archivo)
+- [x] F0-02.4 Agregar `CHANGELOG.md` con la entrada `[0.0.0]` y la plantilla
+- [ ] F0-02.5 Crear `README.md` inicial: nombre, descripción, integrantes, requisitos, estructura y **declaración de uso de IA** (una línea)
+  - _Redactado con todos los apartados; falta completar la tabla de integrantes._
+
+### F0-03 Configuración y secretos (C)
+- [x] F0-03.1 Crear `.gitignore` con `config.php`, `vendor/`, archivos de editor y temporales
+- [x] F0-03.2 Crear `config.ejemplo.php` con las claves necesarias y sin valores reales: servidor, base, usuario y contraseña de BD, clave JWT, duración del token (3600 s)
+- [x] F0-03.3 Verificar con `git status` que `config.php` no aparece como archivo a subir
+  - _Comprobado con `git check-ignore -v config.php vendor/`: ambos quedan ignorados._
+- [x] F0-03.4 Crear `composer.json` y requerir `firebase/php-jwt`
+- [x] F0-03.5 Documentar en el README cómo copiar `config.ejemplo.php` a `config.php` en cada máquina
+
+### F0-04 Estructura de carpetas (C, D)
+- [x] F0-04.1 Crear las 10 carpetas numeradas del árbol del docente (`01_ANALISIS` a `10_BITACORA`) con sus subcarpetas
+- [x] F0-04.2 Agregar `.gitkeep` en las carpetas vacías para que Git las conserve
+- [x] F0-04.3 Crear `04_API_REST/codigo_fuente/nucleo/` (vacía, para la fase 3)
+- [x] F0-04.4 Crear un README vacío con título en `04_API_REST`, `05_API_SOAP` y `06_APLICACION_CLIENTE`
+
+### F0-05 Enrutamiento en Apache (C)
+- [x] F0-05.1 Crear `.htaccess` en la raíz con `RewriteEngine On`
+- [x] F0-05.2 Reescribir `api/` hacia `04_API_REST/codigo_fuente/`
+- [x] F0-05.3 Reescribir `soap/` hacia `05_API_SOAP/codigo_fuente/`
+- [x] F0-05.4 Reescribir `integracion/` hacia `08_INTEGRACION/orquestacion/`
+- [x] F0-05.5 Incluir `RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]` para que la cabecera `Authorization` llegue a PHP
+- [x] F0-05.6 Crear un `index.php` provisional en cada ruta que devuelva un JSON simple (por ejemplo `{"servicio": "api", "estado": "ok"}`)
+  - `api/` e `integracion/` usan `index.php`; `soap/` usa `servicio.php`, el nombre que fija el SDD para la fase 5, para no cambiar el `.htaccess` después.
+
+### F0-06 Verificación del entorno (P)
+- [ ] F0-06.1 Clonar el repositorio dentro de `htdocs/motored360` en Windows con XAMPP
+- [ ] F0-06.2 Confirmar que Apache y MariaDB arrancan en XAMPP
+- [ ] F0-06.3 Ejecutar `composer install` y comprobar que existe `vendor/`
+- [ ] F0-06.4 Probar en Postman `GET /motored360/api/`, `/soap/` y `/integracion/` (las tres deben responder)
+- [ ] F0-06.5 Enviar una petición con cabecera `Authorization: Bearer prueba` y confirmar que PHP la recibe (`$_SERVER['HTTP_AUTHORIZATION']`)
+- [ ] F0-06.6 Repetir el clonado en Linux (entorno de construcción) y confirmar que funciona igual
+- [ ] F0-06.7 Anotar cualquier diferencia de rutas entre Windows y Linux en el README
+
+### F0-07 Organización del equipo (L, D)
+- [ ] F0-07.1 Confirmar roles fijos: SDD y logística, construcción con agentes de IA, pruebas, 2 en documentación
+- [ ] F0-07.2 Crear `10_BITACORA/seguimiento_equipo.xlsx` con las hojas de bitácora individual, bitácora grupal y actas
+- [ ] F0-07.3 Registrar la primera entrada de bitácora de cada integrante
+- [ ] F0-07.4 Cada integrante hace al menos un commit propio (por ejemplo, su primera entrada de bitácora)
+
+### F0-08 Cierre de la fase (L)
+- [ ] F0-08.1 Revisar que todas las tareas de la fase 0 estén marcadas
+- [ ] F0-08.2 Abrir un pull request de cierre hacia `main` y hacer la revisión ligera (P)
+- [ ] F0-08.3 Actualizar `CHANGELOG.md` con la versión `[0.0.0]` y su fecha
+- [ ] F0-08.4 Marcar la fase 0 como cerrada y abrir la fase 1 en este archivo
+
+---
+
+## Criterio de salida de la Fase 0
+
+El repositorio se clona dentro de `htdocs`, `composer install` funciona, las tres rutas (`api/`, `soap/`, `integracion/`) responden en Windows y la cabecera `Authorization` llega a PHP. Ningún secreto está versionado.
+
+## Fases siguientes (por detallar al abrir cada una)
+
+- Fase 1 – Análisis y diseño
+- Fase 2 – Base de datos
+- Fase 3 – Núcleo y seguridad
+- Fase 4 – API REST de inventario y clientes
+- Fase 5 – Servicio SOAP y WSDL
+- Fase 6 – Integración
+- Fase 7 – Cliente Python
+- Fase 8 – Pruebas y evidencias de seguridad
+- Fase 9 – Documentación y sustentación

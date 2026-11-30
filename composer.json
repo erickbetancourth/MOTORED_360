@@ -1,0 +1,14 @@
+{
+    "name": "intep/motored360",
+    "description": "MOTORED 360 - Plataforma de servicios web REST y SOAP para la gestión comercial y posventa de motocicletas",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.0",
+        "firebase/php-jwt": "^6.10"
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "sort-packages": true
+    }
+}
