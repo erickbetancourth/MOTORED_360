@@ -1,0 +1,27 @@
+# MOTORED 360 – Enrutamiento base.
+# El repositorio se clona dentro de htdocs/motored360; las rutas públicas son
+#   /motored360/api/            -> 04_API_REST/codigo_fuente/index.php
+#   /motored360/soap/           -> 05_API_SOAP/codigo_fuente/servicio.php
+#   /motored360/integracion/    -> 08_INTEGRACION/orquestacion/index.php
+# Requiere mod_rewrite y AllowOverride All (XAMPP: configuracion por defecto).
+
+# Sin listados de directorio.
+Options -Indexes
+
+# Los archivos de configuración y Composer no se sirven por HTTP.
+<FilesMatch "^(config\.php|config\.ejemplo\.php|composer\.(json|lock))$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Apache descarta la cabecera Authorization hacia PHP; esta regla la reenvía.
+    RewriteCond %{HTTP:Authorization} ^(.+)$
+    RewriteRule ^ - [E=HTTP_AUTHORIZATION:%1]
+
+    # Una sola puerta de entrada por servicio. La subruta viaja en ?ruta=...
+    RewriteRule ^api(?:/(.*))?$ 04_API_REST/codigo_fuente/index.php?ruta=$1 [L,QSA]
+    RewriteRule ^soap(?:/.*)?$ 05_API_SOAP/codigo_fuente/servicio.php [L,QSA]
+    RewriteRule ^integracion(?:/(.*))?$ 08_INTEGRACION/orquestacion/index.php?ruta=$1 [L,QSA]
+</IfModule>

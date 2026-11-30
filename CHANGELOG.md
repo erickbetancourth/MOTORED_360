@@ -1,0 +1,25 @@
+# Changelog
+Formato: Keep a Changelog. Versiones: 0.<fase>.0 al cerrar cada fase.
+
+## [Sin publicar]
+
+### Añadido
+- Fase 0: `.gitignore` completo (configuración, `vendor/`, editor, temporales y Python).
+- Fase 0: `config.ejemplo.php` con las claves de base de datos y de JWT, sin valores reales.
+- Fase 0: `composer.json` con `firebase/php-jwt` (Fase 0, C).
+- Fase 0: `.htaccess` con `RewriteEngine`, las tres rutas (`api/`, `soap/`, `integracion/`) y el reenvío de `Authorization` a PHP.
+- Fase 0: front controllers provisionales en `04_API_REST/codigo_fuente/index.php`, `05_API_SOAP/codigo_fuente/servicio.php` y `08_INTEGRACION/orquestacion/index.php`.
+- Fase 0: READMEs de `04_API_REST`, `05_API_SOAP` y `06_APLICACION_CLIENTE`, y `README.md` inicial con requisitos, instalación, estructura y declaración de uso de IA.
+
+### Corregido
+- Fase 0: `docs/SDD.md` recupera su nombre correcto (tenía un espacio antes de la extensión).
+
+## [0.0.0] - 2026-11-29
+### Añadido
+- Fase 0: SDD v1.0 (docs/SDD.md), AGENTS.md, TODO.md y CHANGELOG.md.
+
+<!-- Plantilla de cada entrada:
+## [0.N.0] - AAAA-MM-DD
+### Añadido | Cambiado | Corregido | Seguridad
+- Descripción breve (Fase N, módulo, autor)
+-->

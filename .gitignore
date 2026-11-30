@@ -1,0 +1,24 @@
+# Configuración y secretos (nunca se versionan)
+config.php
+
+# Dependencias de Composer
+vendor/
+
+# Archivos de editor
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*~
+
+# Archivos temporales y de sistema
+*.log
+*.tmp
+Thumbs.db
+.DS_Store
+
+# Python (cliente de consola)
+__pycache__/
+*.pyc
+.venv/
