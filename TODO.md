@@ -27,8 +27,7 @@ Cada fase solo depende de fases anteriores (SDD, sección 14). Marcar con `[x]` 
 - [x] F0-02.2 Agregar `AGENTS.md` en la raíz
 - [x] F0-02.3 Agregar `TODO.md` en la raíz (este archivo)
 - [x] F0-02.4 Agregar `CHANGELOG.md` con la entrada `[0.0.0]` y la plantilla
-- [ ] F0-02.5 Crear `README.md` inicial: nombre, descripción, integrantes, requisitos, estructura y **declaración de uso de IA** (una línea)
-  - _Redactado con todos los apartados; falta completar la tabla de integrantes._
+- [x] F0-02.5 Crear `README.md` inicial: nombre, descripción, integrantes, requisitos, estructura y **declaración de uso de IA** (una línea)
 
 ### F0-03 Configuración y secretos (C)
 - [x] F0-03.1 Crear `.gitignore` con `config.php`, `vendor/`, archivos de editor y temporales
@@ -59,8 +58,10 @@ Cada fase solo depende de fases anteriores (SDD, sección 14). Marcar con `[x]` 
 - [ ] F0-06.3 Ejecutar `composer install` y comprobar que existe `vendor/`
 - [ ] F0-06.4 Probar en Postman `GET /motored360/api/`, `/soap/` y `/integracion/` (las tres deben responder)
 - [ ] F0-06.5 Enviar una petición con cabecera `Authorization: Bearer prueba` y confirmar que PHP la recibe (`$_SERVER['HTTP_AUTHORIZATION']`)
-- [ ] F0-06.6 Repetir el clonado en Linux (entorno de construcción) y confirmar que funciona igual
-- [ ] F0-06.7 Anotar cualquier diferencia de rutas entre Windows y Linux en el README
+- [x] F0-06.6 Repetir el clonado en Linux (entorno de construcción) y confirmar que funciona igual
+  - _No aplica como prueba funcional: por acuerdo del equipo, Linux solo construye y corrige; la validación es en Windows._
+- [x] F0-06.7 Anotar cualquier diferencia de rutas entre Windows y Linux en el README
+  - _Documentado como referencia en el README, aclarando que la columna de Linux no está verificada._
 
 ### F0-07 Organización del equipo (L, D)
 - [ ] F0-07.1 Confirmar roles fijos: SDD y logística, construcción con agentes de IA, pruebas, 2 en documentación

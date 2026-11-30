@@ -17,8 +17,6 @@ un cliente de consola en Python consume las tres.
 | _Erika Dahiana García Giraldo_ | Documentación |
 | _Carlos Mario Navas Canchano_ | Documentación |
 
-> Completar con los nombres del equipo (tarea F0-02.5 del `TODO.md`).
-
 ## Requisitos
 
 | Componente | Versión mínima |
@@ -119,6 +117,11 @@ que el historial refleje las contribuciones.
 | Rutas del `.htaccess` | Relativas, sin cambios | Relativas, sin cambios |
 
 La URL pública es la misma en ambos entornos: `http://localhost/motored360/api/`.
+
+**Alcance de la verificación:** la validación funcional (Apache, MariaDB, las tres rutas y
+las pruebas de Postman) se hace **solo en Windows con XAMPP**. Linux es únicamente el
+entorno de construcción y de corrección: los cambios se versionan allí y el equipo los
+vuelve a probar en Windows. Por eso la columna de Linux es informativa y no está verificada.
 
 ## Uso de inteligencia artificial
 
