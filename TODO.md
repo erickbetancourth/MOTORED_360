@@ -13,11 +13,14 @@ Cada fase solo depende de fases anteriores (SDD, sección 14). Marcar con `[x]` 
 **Objetivo:** dejar el repositorio listo para que cualquier integrante lo clone dentro de `htdocs` y Apache responda en las tres rutas del proyecto.
 
 ### F0-01 Repositorio y control de versiones (L)
-- [ ] F0-01.1 Crear el repositorio público `MOTORED_360` en GitHub
-- [ ] F0-01.2 Proteger la rama `main` (cambios solo por pull request)
-- [ ] F0-01.3 Definir las ramas base: `modulo/seguridad`, `modulo/motos`, `modulo/clientes`, `modulo/ventas`, `modulo/mantenimiento`, `modulo/integracion`, `modulo/cliente` y `docs/...`
+- [x] F0-01.1 Crear el repositorio público `MOTORED_360` en GitHub
+  - `https://github.com/erickbetancourth/MOTORED_360`
+- [x] F0-01.2 Proteger la rama `main` (cambios solo por pull request)
+- [x] F0-01.3 Definir las ramas base: `modulo/seguridad`, `modulo/motos`, `modulo/clientes`, `modulo/ventas`, `modulo/mantenimiento`, `modulo/integracion`, `modulo/cliente` y `docs/...`
+  - _Acordado: cada rama se crea al abrir su módulo, no todas por adelantado._
 - [ ] F0-01.4 Dar acceso de escritura a los 5 integrantes
-- [ ] F0-01.5 Acordar la convención de commits (español, imperativo, mensajes claros)
+- [x] F0-01.5 Acordar la convención de commits (español, imperativo, mensajes claros)
+  - _Documentada en la sección "Convención de commits" del `README.md`._
 
 ### F0-02 Archivos de gobierno (L, D)
 - [x] F0-02.1 Agregar `docs/SDD.md` (exportado del SDD v1.0)
@@ -30,7 +33,8 @@ Cada fase solo depende de fases anteriores (SDD, sección 14). Marcar con `[x]` 
 ### F0-03 Configuración y secretos (C)
 - [x] F0-03.1 Crear `.gitignore` con `config.php`, `vendor/`, archivos de editor y temporales
 - [x] F0-03.2 Crear `config.ejemplo.php` con las claves necesarias y sin valores reales: servidor, base, usuario y contraseña de BD, clave JWT, duración del token (3600 s)
-- [ ] F0-03.3 Verificar con `git status` que `config.php` no aparece como archivo a subir
+- [x] F0-03.3 Verificar con `git status` que `config.php` no aparece como archivo a subir
+  - _Comprobado con `git check-ignore -v config.php vendor/`: ambos quedan ignorados._
 - [x] F0-03.4 Crear `composer.json` y requerir `firebase/php-jwt`
 - [x] F0-03.5 Documentar en el README cómo copiar `config.ejemplo.php` a `config.php` en cada máquina
 
