@@ -2,12 +2,14 @@
 
 Cada fase solo depende de fases anteriores (SDD, sección 14). Marcar con `[x]` al terminar y registrar en `CHANGELOG.md`.
 
-**Fase en curso:** Fase 1 – Análisis y diseño
-**Depende de:** Fase 0
+**Fase en curso:** Fase 2 – Base de datos
+**Depende de:** Fase 0 y Fase 1 (la fase 1 está diferida; ver nota)
 **Responsables:** SDD y logística (L), Construcción con agentes de IA (C), Pruebas (P), Documentación (D)
 
 > Fase 0 cerrada el 30 de noviembre de 2026 con la versión `[0.0.0]`. Queda pendiente fusionar
 > el PR de cierre hacia `main` (F0-08.2).
+> Fase 1 diferida al final del proyecto por decisión del equipo (30-11-2026): no contiene
+> construcción. La fase 2 toma el modelo de datos de la sección 7 del SDD.
 
 ---
 
@@ -102,6 +104,10 @@ El repositorio se clona dentro de `htdocs`, `composer install` funciona, las tre
 **Depende de:** Fase 0. **Responsables:** D (redacción), L (revisión), C (contratos técnicos).
 **Requisito de entrada:** el documento del docente y las respuestas al cuestionario de definición. El SDD solo los resume; sin los originales no se redactan requisitos.
 
+> **Estado: diferida al final del proyecto (30-11-2026).** No contiene construcción: son
+> documentos y diagramas. Las 16 tareas siguen abiertas y se retoman en la fase 9, cuando
+> exista el sistema que describen.
+
 ### F1-01 Análisis (D)
 - [ ] F1-01.1 Planteamiento del problema en `01_ANALISIS/planteamiento_problema.pdf`
 - [ ] F1-01.2 Requerimientos funcionales y no funcionales en `01_ANALISIS/requerimientos.pdf`
@@ -131,9 +137,35 @@ El repositorio se clona dentro de `htdocs`, `composer install` funciona, las tre
 
 ---
 
+## Fase 2 – Base de datos
+
+**Objetivo:** scripts que corren limpios en el MariaDB de XAMPP y respetan las restricciones de la sección 8 del SDD.
+
+**Depende de:** Fase 0 y Fase 1. **Responsables:** C (scripts), P (verificación).
+
+### F2-01 Esquema (C)
+- [x] F2-01.1 Crear `03_BASE_DATOS/motored360.sql` con las seis tablas, InnoDB y `utf8mb4`
+- [x] F2-01.2 Añadir las restricciones UNIQUE, FK y CHECK de la sección 8 del SDD
+- [x] F2-01.3 Dejar el script idempotente: recrea las tablas sin borrar la base
+
+### F2-02 Datos de prueba (C)
+- [x] F2-02.1 Crear `datos_prueba.sql` con administrador, vendedor y técnico (hash bcrypt)
+- [x] F2-02.2 Añadir seis motos y cinco clientes de ejemplo, con una moto agotada y una inactiva
+- [x] F2-02.3 Documentar credenciales de laboratorio e importación en `03_BASE_DATOS/README.md`
+
+### F2-03 Verificación en XAMPP (P)
+- [ ] F2-03.1 Ejecutar `motored360.sql` y `datos_prueba.sql` en MariaDB y confirmar que corren limpios
+- [ ] F2-03.2 Comprobar que los tres hashes insertados son cadenas bcrypt válidas
+- [ ] F2-03.3 Probar las restricciones: documento duplicado, borrado de moto con ventas, stock negativo y "Disponible" con stock 0
+
+### F2-04 Cierre de la fase (L)
+- [ ] F2-04.1 Revisar que las tablas coinciden con el SDD, sección 7
+- [ ] F2-04.2 Actualizar `CHANGELOG.md` con `[0.2.0]` y marcar la fase como cerrada
+
+---
+
 ## Fases siguientes (por detallar al abrir cada una)
 
-- Fase 2 – Base de datos
 - Fase 3 – Núcleo y seguridad
 - Fase 4 – API REST de inventario y clientes
 - Fase 5 – Servicio SOAP y WSDL

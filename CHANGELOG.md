@@ -3,6 +3,14 @@ Formato: Keep a Changelog. Versiones: 0.<fase>.0 al cerrar cada fase.
 
 ## [Sin publicar]
 
+### Añadido
+- Fase 2: `03_BASE_DATOS/motored360.sql` con las seis tablas, restricciones UNIQUE, FK y CHECK, e importación idempotente.
+- Fase 2: `03_BASE_DATOS/datos_prueba.sql` con tres usuarios (hash bcrypt), seis motos y cinco clientes.
+- Fase 2: `03_BASE_DATOS/README.md` con la importación y las credenciales de laboratorio.
+
+### Cambiado
+- Fase 1 diferida al final del proyecto por decisión del equipo; el orden queda registrado en el SDD, sección 19.
+
 ## [0.0.0] - 2026-11-30
 ### Añadido
 - Fase 0: SDD v1.0 (`docs/SDD.md`), `AGENTS.md`, `TODO.md` y `CHANGELOG.md`.
