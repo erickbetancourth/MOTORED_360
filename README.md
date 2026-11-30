@@ -45,9 +45,8 @@ Versiones verificadas en Windows (30 de noviembre de 2026): XAMPP con **PHP 8.5.
    composer install
    ```
 
-   El `composer.lock` sí se versiona: fija las versiones exactas para que la instalación
-   sea reproducible en cualquier máquina. Por eso se usa `composer install` y no
-   `composer update`.
+   El `composer.lock` no se versiona: se genera en la máquina donde se instala. Si hay que
+   mover las versiones de las dependencias, se usa `composer update`.
 
 3. Crear la configuración local a partir del ejemplo y rellenar los valores reales:
 

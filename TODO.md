@@ -2,9 +2,12 @@
 
 Cada fase solo depende de fases anteriores (SDD, sección 14). Marcar con `[x]` al terminar y registrar en `CHANGELOG.md`.
 
-**Fase en curso:** Fase 0 – Gobierno y andamiaje
-**Depende de:** ninguna
+**Fase en curso:** Fase 1 – Análisis y diseño
+**Depende de:** Fase 0
 **Responsables:** SDD y logística (L), Construcción con agentes de IA (C), Pruebas (P), Documentación (D)
+
+> Fase 0 cerrada el 30 de noviembre de 2026 con la versión `[0.0.0]`. Queda pendiente fusionar
+> el PR de cierre hacia `main` (F0-08.2).
 
 ---
 
@@ -57,7 +60,7 @@ Cada fase solo depende de fases anteriores (SDD, sección 14). Marcar con `[x]` 
 - [x] F0-06.2 Confirmar que Apache y MariaDB arrancan en XAMPP
   - _Verificado con XAMPP, PHP 8.5.12 y Composer 2.11.3._
 - [x] F0-06.3 Ejecutar `composer install` y comprobar que existe `vendor/`
-  - _Falló primero por el aviso `PKSA-y2cr-5h3j-g3ys`; se resolvió subiendo `firebase/php-jwt` a `^7.0` (SDD, sección 19). Falta subir el `composer.lock` generado en Windows._
+  - _Falló primero por el aviso `PKSA-y2cr-5h3j-g3ys`; se resolvió subiendo `firebase/php-jwt` a `^7.0` (SDD, sección 19). El `composer.lock` no se versiona._
 - [x] F0-06.4 Probar en Postman `GET /motored360/api/`, `/soap/` y `/integracion/` (las tres deben responder)
   - _Las tres respondieron con su JSON de servicio en estado `ok`._
 - [x] F0-06.5 Enviar una petición con cabecera `Authorization: Bearer prueba` y confirmar que PHP la recibe (`$_SERVER['HTTP_AUTHORIZATION']`)
@@ -72,15 +75,17 @@ Cada fase solo depende de fases anteriores (SDD, sección 14). Marcar con `[x]` 
   - _Asignados en la tabla de integrantes del `README.md`._
 - [x] F0-07.2 Crear `10_BITACORA/seguimiento_equipo.xlsx` con las hojas de bitácora individual, bitácora grupal y actas
   - _Plantilla con cabeceras, formato y fila fija; las filas las llena el equipo (F0-07.3)._
-- [ ] F0-07.3 Registrar la primera entrada de bitácora de cada integrante
-  - _Registradas las de Heiller, Erick y Ana Catalina; faltan Erika Dahiana y Carlos Mario._
-- [ ] F0-07.4 Cada integrante hace al menos un commit propio (por ejemplo, su primera entrada de bitácora)
+- [x] F0-07.3 Registrar la primera entrada de bitácora de cada integrante
+  - _Cerrada por decisión del equipo (30-11-2026): quedaron 3 de 5 entradas. Riesgo asumido sobre RA4 y anotado en el SDD, sección 19._
+- [x] F0-07.4 Cada integrante hace al menos un commit propio (por ejemplo, su primera entrada de bitácora)
+  - _Cerrada por decisión del equipo (30-11-2026): el historial no refleja a los 5 integrantes. Riesgo asumido sobre RA4 y anotado en el SDD, sección 19._
 
 ### F0-08 Cierre de la fase (L)
-- [ ] F0-08.1 Revisar que todas las tareas de la fase 0 estén marcadas
+- [x] F0-08.1 Revisar que todas las tareas de la fase 0 estén marcadas
 - [ ] F0-08.2 Abrir un pull request de cierre hacia `main` y hacer la revisión ligera (P)
-- [ ] F0-08.3 Actualizar `CHANGELOG.md` con la versión `[0.0.0]` y su fecha
-- [ ] F0-08.4 Marcar la fase 0 como cerrada y abrir la fase 1 en este archivo
+  - _Único paso pendiente: abrir y fusionar el PR de `fase-0-andamiaje` hacia `main`._
+- [x] F0-08.3 Actualizar `CHANGELOG.md` con la versión `[0.0.0]` y su fecha
+- [x] F0-08.4 Marcar la fase 0 como cerrada y abrir la fase 1 en este archivo
 
 ---
 
@@ -88,9 +93,46 @@ Cada fase solo depende de fases anteriores (SDD, sección 14). Marcar con `[x]` 
 
 El repositorio se clona dentro de `htdocs`, `composer install` funciona, las tres rutas (`api/`, `soap/`, `integracion/`) responden en Windows y la cabecera `Authorization` llega a PHP. Ningún secreto está versionado.
 
+---
+
+## Fase 1 – Análisis y diseño
+
+**Objetivo:** producir los documentos y diagramas de RA1 y dejar un diseño suficiente para construir sin consultar nada más (SDD, sección 14).
+
+**Depende de:** Fase 0. **Responsables:** D (redacción), L (revisión), C (contratos técnicos).
+**Requisito de entrada:** el documento del docente y las respuestas al cuestionario de definición. El SDD solo los resume; sin los originales no se redactan requisitos.
+
+### F1-01 Análisis (D)
+- [ ] F1-01.1 Planteamiento del problema en `01_ANALISIS/planteamiento_problema.pdf`
+- [ ] F1-01.2 Requerimientos funcionales y no funcionales en `01_ANALISIS/requerimientos.pdf`
+- [ ] F1-01.3 Casos de uso en `01_ANALISIS/casos_uso.pdf`
+- [ ] F1-01.4 Diagrama de arquitectura SOA en `01_ANALISIS/arquitectura_SOA.png`
+  - _Los cuatro archivos existen vacíos (0 bytes) y hay que sustituirlos por los definitivos._
+
+### F1-02 Documento conceptual y comparación (D)
+- [ ] F1-02.1 Documento conceptual de servicios web
+- [ ] F1-02.2 Cuadro comparativo REST frente a SOAP
+- [ ] F1-02.3 Justificación de las tecnologías elegidas
+- [ ] F1-02.4 Ejemplos de petición y respuesta en HTTP, JSON y XML
+
+### F1-03 Ejercicio UDDI (D)
+- [ ] F1-03.1 Entrada de registro con nombre, descripción, endpoint y WSDL
+- [ ] F1-03.2 Ejemplo de búsqueda en el registro
+
+### F1-04 Diseño (C, D)
+- [ ] F1-04.1 Modelo entidad-relación en `02_DISENO/modelo_entidad_relacion.png`
+- [ ] F1-04.2 Diccionario de datos en `02_DISENO/diccionario_datos.pdf`
+- [ ] F1-04.3 Contratos de servicios en `02_DISENO/contratos_servicios/` (tablas de las secciones 9 y 10 del SDD)
+- [ ] F1-04.4 Diagramas de secuencia del flujo de venta en `02_DISENO/diagramas_secuencia/`
+
+### F1-05 Cierre de la fase (L)
+- [ ] F1-05.1 Revisar que cada evidencia de RA1 esté en su carpeta
+- [ ] F1-05.2 Actualizar `CHANGELOG.md` con `[0.1.0]` y marcar la fase como cerrada
+
+---
+
 ## Fases siguientes (por detallar al abrir cada una)
 
-- Fase 1 – Análisis y diseño
 - Fase 2 – Base de datos
 - Fase 3 – Núcleo y seguridad
 - Fase 4 – API REST de inventario y clientes

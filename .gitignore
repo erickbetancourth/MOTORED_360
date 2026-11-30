@@ -3,6 +3,7 @@ config.php
 
 # Dependencias de Composer
 vendor/
+composer.lock
 
 # Archivos de editor
 .idea/
