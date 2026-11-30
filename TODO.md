@@ -64,7 +64,8 @@ Cada fase solo depende de fases anteriores (SDD, sección 14). Marcar con `[x]` 
   - _Documentado como referencia en el README, aclarando que la columna de Linux no está verificada._
 
 ### F0-07 Organización del equipo (L, D)
-- [ ] F0-07.1 Confirmar roles fijos: SDD y logística, construcción con agentes de IA, pruebas, 2 en documentación
+- [x] F0-07.1 Confirmar roles fijos: SDD y logística, construcción con agentes de IA, pruebas, 2 en documentación
+  - _Asignados en la tabla de integrantes del `README.md`._
 - [ ] F0-07.2 Crear `10_BITACORA/seguimiento_equipo.xlsx` con las hojas de bitácora individual, bitácora grupal y actas
 - [ ] F0-07.3 Registrar la primera entrada de bitácora de cada integrante
 - [ ] F0-07.4 Cada integrante hace al menos un commit propio (por ejemplo, su primera entrada de bitácora)
