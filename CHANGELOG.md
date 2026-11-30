@@ -10,6 +10,7 @@ Formato: Keep a Changelog. Versiones: 0.<fase>.0 al cerrar cada fase.
 - Fase 0: `.htaccess` con `RewriteEngine`, las tres rutas (`api/`, `soap/`, `integracion/`) y el reenvío de `Authorization` a PHP.
 - Fase 0: front controllers provisionales en `04_API_REST/codigo_fuente/index.php`, `05_API_SOAP/codigo_fuente/servicio.php` y `08_INTEGRACION/orquestacion/index.php`.
 - Fase 0: READMEs de `04_API_REST`, `05_API_SOAP` y `06_APLICACION_CLIENTE`, y `README.md` inicial con requisitos, instalación, estructura y declaración de uso de IA.
+- Fase 0: plantilla `10_BITACORA/seguimiento_equipo.xlsx` con las hojas de bitácora individual, bitácora grupal y actas (Fase 0, D).
 
 ### Corregido
 - Fase 0: `docs/SDD.md` recupera su nombre correcto (tenía un espacio antes de la extensión).
