@@ -189,16 +189,16 @@ El repositorio se clona dentro de `htdocs`, `composer install` funciona, las tre
 - [x] F3-02.3 Errores controlados: 400 si faltan campos, 401 con credenciales inválidas, 403 si está inactivo
 
 ### F3-03 Usuarios (C)
-- [ ] F3-03.1 `GET usuarios` y `GET usuarios/{id}`
-- [ ] F3-03.2 `POST usuarios` con `password_hash()` y 409 si el usuario se repite
-- [ ] F3-03.3 `PUT usuarios/{id}` con nombre, rol, activo y contraseña opcional
-- [ ] F3-03.4 `DELETE usuarios/{id}` con 409 si tiene ventas o mantenimientos
-- [ ] F3-03.5 Todas las rutas de usuarios exigen rol administrador
+- [x] F3-03.1 `GET usuarios` y `GET usuarios/{id}`
+- [x] F3-03.2 `POST usuarios` con `password_hash()` y 409 si el usuario se repite
+- [x] F3-03.3 `PUT usuarios/{id}` con nombre, rol, activo y contraseña opcional
+- [x] F3-03.4 `DELETE usuarios/{id}` con 409 si tiene ventas o mantenimientos
+- [x] F3-03.5 Todas las rutas de usuarios exigen rol administrador
 
 ### F3-04 Enrutador y pruebas (C, P)
 - [x] F3-04.1 Enrutador del front controller con rutas y 404 en JSON
 - [ ] F3-04.2 Pruebas en Postman: caso exitoso, 400, 401 sin token, 401 con token inválido, 403 por rol y 404
-- [ ] F3-04.3 Documentar los endpoints en `04_API_REST/README.md`
+- [x] F3-04.3 Documentar los endpoints en `04_API_REST/README.md`
 
 ### F3-05 Cierre de la fase (L)
 - [ ] F3-05.1 Revisar que la bitácora quedó poblada con logins exitosos y fallidos

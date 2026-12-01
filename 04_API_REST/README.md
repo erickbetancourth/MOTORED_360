@@ -5,8 +5,8 @@ Base pública: `/motored360/api/`.
 
 ## Estado
 
-Fase 3 en curso: núcleo compartido y `POST auth/login` funcionando. Faltan el CRUD de
-usuarios y las pruebas en Postman.
+Fase 3 en curso: núcleo compartido, `POST auth/login` y CRUD de usuarios construidos.
+Faltan las pruebas en Postman (F3-04.2) y el cierre de la fase.
 
 ## Endpoints
 
@@ -14,6 +14,11 @@ usuarios y las pruebas en Postman.
 | --- | --- | --- | --- |
 | `GET` | `api/` | público | Diagnóstico: servicio en estado `ok` y si llegó la cabecera `Authorization` |
 | `POST` | `api/auth/login` | público | Inicia sesión y devuelve `token`, `expira_en`, `rol`, `usuario` y `nombre` |
+| `GET` | `api/usuarios` | administrador | Lista los usuarios; nunca incluye el hash de la contraseña |
+| `GET` | `api/usuarios/{id}` | administrador | Consulta un usuario |
+| `POST` | `api/usuarios` | administrador | Crea un usuario y responde 201 |
+| `PUT` | `api/usuarios/{id}` | administrador | Actualiza solo los campos enviados |
+| `DELETE` | `api/usuarios/{id}` | administrador | Elimina un usuario y responde 204 |
 
 Ejemplo de login:
 
@@ -34,8 +39,44 @@ Content-Type: application/json
 }
 ```
 
-Las rutas protegidas se llaman con la cabecera `Authorization: Bearer <token>`. Los
-endpoints de usuarios se documentan al terminar la fase 3.
+Las rutas protegidas se llaman con la cabecera `Authorization: Bearer <token>`.
+
+Ejemplo de creación de usuario:
+
+```
+POST /motored360/api/usuarios
+Authorization: Bearer <token de administrador>
+Content-Type: application/json
+
+{"usuario": "jperez", "nombre": "Juan Pérez", "contrasena": "Clave123*", "rol": "vendedor"}
+```
+
+```json
+{
+  "id": 4,
+  "usuario": "jperez",
+  "nombre": "Juan Pérez",
+  "rol": "vendedor",
+  "activo": 1
+}
+```
+
+`PUT` acepta los mismos campos, todos opcionales, y responde con el usuario actualizado.
+`activo` se envía como `true`/`false` (por defecto `true` al crear).
+
+## Errores
+
+| Código | Cuándo |
+| --- | --- |
+| 400 | Cuerpo inválido, campo faltante o fuera de rango, rol desconocido, método no permitido en una ruta existente |
+| 401 | Falta el token, el token es inválido o expiró, o las credenciales del login no coinciden |
+| 403 | El token es válido pero el rol no tiene permiso, o el usuario está inactivo |
+| 404 | La ruta o el usuario no existen |
+| 409 | El nombre de usuario se repite, el usuario tiene ventas o mantenimientos, o intenta borrarse a sí mismo |
+| 500 | Error interno; nunca expone SQL, trazas ni credenciales |
+
+Los mensajes de validación del CRUD son genéricos: no distinguen si el usuario existe
+cuando la petición no trae token. La comprobación de rol ocurre antes de buscar el registro.
 
 ## Estructura
 
@@ -55,7 +96,3 @@ endpoints de usuarios se documentan al terminar la fase 3.
 - Toda ruta protegida llama a `exigirRol([...])` según la matriz del SDD (sección 11).
 - Solo consultas preparadas con PDO. Nunca concatenar entradas en SQL.
 - La subruta solicitada llega en `$_GET['ruta']` (la define el `.htaccess` de la raíz).
-
-## Endpoints
-
-Se documentan en la fase 4, cuando existan.

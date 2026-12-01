@@ -12,6 +12,7 @@ composer.lock
 *.sublime-workspace
 *.swp
 *~
+.~lock.*#
 
 # Archivos temporales y de sistema
 *.log
