@@ -3,6 +3,7 @@ Formato: Keep a Changelog. Versiones: 0.<fase>.0 al cerrar cada fase.
 
 ## [Sin publicar]
 
+## [0.2.0] - 2026-12-01
 ### Añadido
 - Fase 2: `03_BASE_DATOS/motored360.sql` con las seis tablas, restricciones UNIQUE, FK y CHECK, e importación idempotente.
 - Fase 2: `03_BASE_DATOS/datos_prueba.sql` con tres usuarios (hash bcrypt), seis motos y cinco clientes.
