@@ -2,14 +2,15 @@
 
 Cada fase solo depende de fases anteriores (SDD, sección 14). Marcar con `[x]` al terminar y registrar en `CHANGELOG.md`.
 
-**Fase en curso:** Fase 2 – Base de datos
-**Depende de:** Fase 0 y Fase 1 (la fase 1 está diferida; ver nota)
+**Fase en curso:** Fase 3 – Núcleo y seguridad
+**Depende de:** Fase 0, Fase 1 (diferida) y Fase 2
 **Responsables:** SDD y logística (L), Construcción con agentes de IA (C), Pruebas (P), Documentación (D)
 
 > Fase 0 cerrada el 30 de noviembre de 2026 con la versión `[0.0.0]`. Queda pendiente fusionar
 > el PR de cierre hacia `main` (F0-08.2).
 > Fase 1 diferida al final del proyecto por decisión del equipo (30-11-2026): no contiene
 > construcción. La fase 2 toma el modelo de datos de la sección 7 del SDD.
+> Fase 2 cerrada el 1 de diciembre de 2026 con la versión `[0.2.0]`, verificada en Windows.
 
 ---
 
@@ -154,19 +155,59 @@ El repositorio se clona dentro de `htdocs`, `composer install` funciona, las tre
 - [x] F2-02.3 Documentar credenciales de laboratorio e importación en `03_BASE_DATOS/README.md`
 
 ### F2-03 Verificación en XAMPP (P)
-- [ ] F2-03.1 Ejecutar `motored360.sql` y `datos_prueba.sql` en MariaDB y confirmar que corren limpios
-- [ ] F2-03.2 Comprobar que los tres hashes insertados son cadenas bcrypt válidas
-- [ ] F2-03.3 Probar las restricciones: documento duplicado, borrado de moto con ventas, stock negativo y "Disponible" con stock 0
+- [x] F2-03.1 Ejecutar `motored360.sql` y `datos_prueba.sql` en MariaDB y confirmar que corren limpios
+  - _Verificado en Windows: importación sin errores y 6 tablas creadas._
+- [x] F2-03.2 Comprobar que los tres hashes insertados son cadenas bcrypt válidas
+  - _60 caracteres con prefijo `$2y$12$`; se repite con `password_verify()` en las pruebas de login._
+- [x] F2-03.3 Probar las restricciones: documento duplicado, borrado de moto con ventas, stock negativo y "Disponible" con stock 0
+  - _Las cuatro pruebas fallaron como se esperaba._
 
 ### F2-04 Cierre de la fase (L)
-- [ ] F2-04.1 Revisar que las tablas coinciden con el SDD, sección 7
-- [ ] F2-04.2 Actualizar `CHANGELOG.md` con `[0.2.0]` y marcar la fase como cerrada
+- [x] F2-04.1 Revisar que las tablas coinciden con el SDD, sección 7
+- [x] F2-04.2 Actualizar `CHANGELOG.md` con `[0.2.0]` y marcar la fase como cerrada
+
+---
+
+## Fase 3 – Núcleo y seguridad
+
+**Objetivo:** núcleo compartido (PDO, respuestas, errores, JWT, `exigirRol`, `registrarActividad`), login y CRUD de usuarios, con sus pruebas con y sin permiso.
+
+**Depende de:** Fase 0, Fase 1 (diferida) y Fase 2. **Responsables:** C (código), P (pruebas).
+
+### F3-01 Núcleo compartido (C)
+- [x] F3-01.1 `nucleo/configuracion.php`: cargar `config.php` y fallar con error controlado si falta
+- [x] F3-01.2 `nucleo/bd.php`: conexión PDO única, `utf8mb4`, excepciones y sin prepares emulados
+- [x] F3-01.3 `nucleo/respuestas.php`: `responder()`, `responderError()` y `leerJson()`
+- [x] F3-01.4 `nucleo/jwt.php`: emitir y validar HS256 con `sub`, `usuario`, `rol`, `iat`, `exp`
+- [x] F3-01.5 `nucleo/autorizacion.php`: `exigirRol()` a partir de `Authorization: Bearer`
+- [x] F3-01.6 `nucleo/bitacora.php`: `registrarActividad()` con fallo silencioso registrado en el log
+- [x] F3-01.7 `nucleo/arranque.php`: `display_errors` apagado, autoload de Composer y carga del núcleo
+
+### F3-02 Login (C)
+- [x] F3-02.1 `POST auth/login` con `password_verify()` que devuelve token, expiración, rol y nombre
+- [x] F3-02.2 Registrar el intento en la bitácora: exitoso, fallido y usuario inactivo
+- [x] F3-02.3 Errores controlados: 400 si faltan campos, 401 con credenciales inválidas, 403 si está inactivo
+
+### F3-03 Usuarios (C)
+- [ ] F3-03.1 `GET usuarios` y `GET usuarios/{id}`
+- [ ] F3-03.2 `POST usuarios` con `password_hash()` y 409 si el usuario se repite
+- [ ] F3-03.3 `PUT usuarios/{id}` con nombre, rol, activo y contraseña opcional
+- [ ] F3-03.4 `DELETE usuarios/{id}` con 409 si tiene ventas o mantenimientos
+- [ ] F3-03.5 Todas las rutas de usuarios exigen rol administrador
+
+### F3-04 Enrutador y pruebas (C, P)
+- [x] F3-04.1 Enrutador del front controller con rutas y 404 en JSON
+- [ ] F3-04.2 Pruebas en Postman: caso exitoso, 400, 401 sin token, 401 con token inválido, 403 por rol y 404
+- [ ] F3-04.3 Documentar los endpoints en `04_API_REST/README.md`
+
+### F3-05 Cierre de la fase (L)
+- [ ] F3-05.1 Revisar que la bitácora quedó poblada con logins exitosos y fallidos
+- [ ] F3-05.2 Actualizar `CHANGELOG.md` con `[0.3.0]` y marcar la fase como cerrada
 
 ---
 
 ## Fases siguientes (por detallar al abrir cada una)
 
-- Fase 3 – Núcleo y seguridad
 - Fase 4 – API REST de inventario y clientes
 - Fase 5 – Servicio SOAP y WSDL
 - Fase 6 – Integración
