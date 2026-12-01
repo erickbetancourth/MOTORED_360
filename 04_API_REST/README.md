@@ -5,8 +5,37 @@ Base pública: `/motored360/api/`.
 
 ## Estado
 
-Fase 0: front controller provisional (`codigo_fuente/index.php`) que responde con el
-servicio y si llegó la cabecera `Authorization`. Los endpoints llegan en las fases 3 y 4.
+Fase 3 en curso: núcleo compartido y `POST auth/login` funcionando. Faltan el CRUD de
+usuarios y las pruebas en Postman.
+
+## Endpoints
+
+| Método | Ruta | Roles | Descripción |
+| --- | --- | --- | --- |
+| `GET` | `api/` | público | Diagnóstico: servicio en estado `ok` y si llegó la cabecera `Authorization` |
+| `POST` | `api/auth/login` | público | Inicia sesión y devuelve `token`, `expira_en`, `rol`, `usuario` y `nombre` |
+
+Ejemplo de login:
+
+```
+POST /motored360/api/auth/login
+Content-Type: application/json
+
+{"usuario": "administrador", "contrasena": "Admin123*"}
+```
+
+```json
+{
+  "token": "eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9...",
+  "expira_en": 1796137449,
+  "rol": "administrador",
+  "usuario": "administrador",
+  "nombre": "Administrador del sistema"
+}
+```
+
+Las rutas protegidas se llaman con la cabecera `Authorization: Bearer <token>`. Los
+endpoints de usuarios se documentan al terminar la fase 3.
 
 ## Estructura
 
