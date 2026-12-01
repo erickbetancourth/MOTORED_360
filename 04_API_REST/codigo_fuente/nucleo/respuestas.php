@@ -23,6 +23,16 @@ function responderError(string $mensaje, int $codigo): void
 }
 
 /**
+ * Respuesta 204 sin cuerpo (por ejemplo, tras un borrado correcto).
+ */
+function responderSinContenido(): void
+{
+    http_response_code(204);
+
+    exit;
+}
+
+/**
  * Lee el cuerpo de la petición como JSON.
  *
  * @return array<string, mixed>

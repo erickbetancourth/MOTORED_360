@@ -3,6 +3,19 @@ Formato: Keep a Changelog. Versiones: 0.<fase>.0 al cerrar cada fase.
 
 ## [Sin publicar]
 
+### Añadido
+- Fase 3: núcleo compartido (`configuracion.php`, `bd.php`, `respuestas.php`, `jwt.php`, `autorizacion.php`, `bitacora.php`, `errores.php`, `arranque.php`).
+- Fase 3: `POST auth/login` con `password_verify()`, bitácora de intentos y errores 400, 401 y 403.
+- Fase 3: CRUD de usuarios en `api/usuarios` y `api/usuarios/{id}`, solo para administrador, con 409 en usuario duplicado y en registros asociados.
+- Fase 3: enrutador del front controller con rutas, 404 en JSON y `responderSinContenido()` para los 204.
+
+### Cambiado
+- `.gitignore` ignora los archivos de bloqueo de LibreOffice (`.~lock.*#`).
+
+### Seguridad
+- Fase 3: `display_errors` apagado en el arranque; los errores internos solo van al log.
+- Fase 3: el borrado del propio usuario devuelve 409 para no dejar el sistema sin administrador (SDD, sección 19).
+
 ## [0.2.0] - 2026-12-01
 ### Añadido
 - Fase 2: `03_BASE_DATOS/motored360.sql` con las seis tablas, restricciones UNIQUE, FK y CHECK, e importación idempotente.

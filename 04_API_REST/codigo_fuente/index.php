@@ -12,8 +12,10 @@ declare(strict_types=1);
 require_once __DIR__ . '/nucleo/arranque.php';
 
 require_once __DIR__ . '/auth/login.php';
+require_once __DIR__ . '/usuarios/usuarios.php';
 
 $ruta = trim((string) ($_GET['ruta'] ?? ''), '/');
+$metodo = strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET'));
 
 try {
     if ($ruta === '') {
@@ -26,6 +28,39 @@ try {
 
     if ($ruta === 'auth/login') {
         iniciarSesion();
+    }
+
+    if ($ruta === 'usuarios') {
+        $sesion = exigirRol(['administrador']);
+
+        if ($metodo === 'GET') {
+            listarUsuarios();
+        }
+
+        if ($metodo === 'POST') {
+            crearUsuario($sesion);
+        }
+
+        throw new ErrorHttp('Método no permitido para esta ruta.', 400);
+    }
+
+    if (preg_match('#^usuarios/(\d+)$#', $ruta, $partes) === 1) {
+        $sesion = exigirRol(['administrador']);
+        $id = (int) $partes[1];
+
+        if ($metodo === 'GET') {
+            verUsuario($id);
+        }
+
+        if ($metodo === 'PUT') {
+            actualizarUsuario($sesion, $id);
+        }
+
+        if ($metodo === 'DELETE') {
+            eliminarUsuario($sesion, $id);
+        }
+
+        throw new ErrorHttp('Método no permitido para esta ruta.', 400);
     }
 
     throw new ErrorHttp('Ruta no encontrada.', 404);
