@@ -55,3 +55,13 @@ function exigirRol(array $roles): array
 
     return $carga;
 }
+
+/**
+ * Identificador del usuario que ejecuta la operación, según el token.
+ *
+ * @param array<string, mixed> $sesion Claims devueltos por exigirRol().
+ */
+function actorDeSesion(array $sesion): int
+{
+    return (int) ($sesion['sub'] ?? 0);
+}

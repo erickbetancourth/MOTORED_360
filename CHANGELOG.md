@@ -1,6 +1,20 @@
 # Changelog
 Formato: Keep a Changelog. Versiones: 0.<fase>.0 al cerrar cada fase.
 
+## [Sin publicar]
+
+### Añadido
+- Fase 4: `GET/POST motos`, `GET/PUT/DELETE motos/{id}` y `GET motos/{id}/disponibilidad`.
+- Fase 4: `POST motos/{id}/descontar` y `POST motos/{id}/reponer`, atómicos, con el estado derivado del stock.
+- Fase 4: `nucleo/validacion.php` con `campoTexto`, `campoEntero` y `campoDecimal`.
+
+### Cambiado
+- Fase 3 cerrada con `[0.3.0]`; los endpoints de motos añaden la tabla de roles al README de la API.
+- `esDuplicado`, `esClaveForanea` y `actorDeSesion` pasan al núcleo compartido.
+
+### Corregido
+- El descuento de stock marca la moto como "Agotada" en la misma transacción, porque el `CHECK` del esquema rechaza "Disponible" con stock 0.
+
 ## [0.3.0] - 2026-12-02
 ### Añadido
 - Fase 3: núcleo compartido (`configuracion.php`, `bd.php`, `respuestas.php`, `jwt.php`, `autorizacion.php`, `bitacora.php`, `errores.php`, `arranque.php`).

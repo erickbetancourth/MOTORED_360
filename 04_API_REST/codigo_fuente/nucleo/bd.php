@@ -39,3 +39,21 @@ function conexion(): PDO
 
     return $conexion;
 }
+
+/**
+ * Indica si la excepción es una clave duplicada (error 1062 de MySQL/MariaDB).
+ */
+function esDuplicado(PDOException $e): bool
+{
+    return (int) ($e->errorInfo[1] ?? 0) === 1062
+        || str_contains(strtoupper($e->getMessage()), 'UNIQUE');
+}
+
+/**
+ * Indica si la excepción es una clave foránea que impide el borrado (error 1451).
+ */
+function esClaveForanea(PDOException $e): bool
+{
+    return (int) ($e->errorInfo[1] ?? 0) === 1451
+        || str_contains(strtoupper($e->getMessage()), 'FOREIGN KEY');
+}

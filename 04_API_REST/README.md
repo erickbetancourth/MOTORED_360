@@ -5,8 +5,10 @@ Base pública: `/motored360/api/`.
 
 ## Estado
 
-Fase 3 en curso: núcleo compartido, `POST auth/login` y CRUD de usuarios construidos.
-Faltan las pruebas en Postman (F3-04.2) y el cierre de la fase.
+Fase 3 cerrada con `[0.3.0]`. Fase 4 en curso: motos construidas; faltan clientes (F4-02), las pruebas en
+Postman (F4-04.2) y el cierre de la fase.
+
+"Todos" significa cualquier rol autenticado: administrador, vendedor o técnico.
 
 ## Endpoints
 
@@ -19,6 +21,14 @@ Faltan las pruebas en Postman (F3-04.2) y el cierre de la fase.
 | `POST` | `api/usuarios` | administrador | Crea un usuario y responde 201 |
 | `PUT` | `api/usuarios/{id}` | administrador | Actualiza solo los campos enviados |
 | `DELETE` | `api/usuarios/{id}` | administrador | Elimina un usuario y responde 204 |
+| `GET` | `api/motos` | todos | Lista el catálogo por marca y modelo |
+| `GET` | `api/motos/{id}` | todos | Consulta una moto |
+| `GET` | `api/motos/{id}/disponibilidad` | todos | Devuelve `stock`, `estado` y `disponible` |
+| `POST` | `api/motos` | administrador | Crea una moto y responde 201 |
+| `PUT` | `api/motos/{id}` | administrador | Actualiza solo los campos enviados |
+| `DELETE` | `api/motos/{id}` | administrador | Elimina; 409 si tiene ventas o mantenimientos |
+| `POST` | `api/motos/{id}/descontar` | administrador, vendedor | Descuento atómico; 409 si el stock no alcanza |
+| `POST` | `api/motos/{id}/reponer` | administrador, vendedor | Suma stock y reactiva las motos agotadas |
 
 Ejemplo de login:
 
@@ -64,15 +74,40 @@ Content-Type: application/json
 `PUT` acepta los mismos campos, todos opcionales, y responde con el usuario actualizado.
 `activo` se envía como `true`/`false` (por defecto `true` al crear).
 
+### Motos
+
+El estado "Disponible"/"Agotada" se deriva del stock: con stock mayor que 0 la moto queda
+Disponible y con 0 queda Agotada. "Inactiva" es el único estado que se fija a mano y sirve
+para desactivar una referencia sin borrarla.
+
+```
+POST /motored360/api/motos
+Authorization: Bearer <token de administrador>
+Content-Type: application/json
+
+{"marca": "Honda", "modelo": "XR 150", "anio": 2024, "cilindraje": 149, "precio": 7800000, "stock": 4}
+```
+
+Descuento y reposición de stock (cuerpo `{"cantidad": N}`):
+
+```
+POST /motored360/api/motos/7/descontar
+POST /motored360/api/motos/7/reponer
+```
+
+Ambas responden la moto completa. `descontar` es un `UPDATE` condicionado por
+`stock >= cantidad`: si no alcanza, o si la moto está Inactiva, responde 409. `reponer`
+devuelve a "Disponible" una moto que estaba "Agotada".
+
 ## Errores
 
 | Código | Cuándo |
 | --- | --- |
-| 400 | Cuerpo inválido, campo faltante o fuera de rango, rol desconocido, método no permitido en una ruta existente |
+| 400 | Cuerpo inválido, campo faltante o fuera de rango, rol o estado desconocido, método no permitido en una ruta existente |
 | 401 | Falta el token, el token es inválido o expiró, o las credenciales del login no coinciden |
 | 403 | El token es válido pero el rol no tiene permiso, o el usuario está inactivo |
-| 404 | La ruta o el usuario no existen |
-| 409 | El nombre de usuario se repite, el usuario tiene ventas o mantenimientos, o intenta borrarse a sí mismo |
+| 404 | La ruta, el usuario o la moto no existen |
+| 409 | Usuario duplicado, registro con ventas o mantenimientos, stock insuficiente, o intento de borrar el propio usuario |
 | 500 | Error interno; nunca expone SQL, trazas ni credenciales |
 
 Los mensajes de validación del CRUD son genéricos: no distinguen si el usuario existe

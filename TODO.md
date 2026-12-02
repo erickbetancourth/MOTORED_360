@@ -208,6 +208,34 @@ El repositorio se clona dentro de `htdocs`, `composer install` funciona, las tre
 
 ---
 
+## Fase 4 – API REST de inventario y clientes
+
+**Objetivo:** endpoints de motos y clientes de la sección 9 del SDD, con validaciones, 409 controlados y `descontar`/`reponer` atómicos.
+
+**Depende de:** Fase 3. **Responsables:** C (código), P (pruebas).
+
+### F4-01 Motos (C)
+- [x] F4-01.1 `GET motos` y `GET motos/{id}` con los tres roles
+- [x] F4-01.2 `GET motos/{id}/disponibilidad` con stock, estado y disponible
+- [x] F4-01.3 `POST`, `PUT` y `DELETE` solo para administrador, con el estado derivado del stock
+- [x] F4-01.4 `POST motos/{id}/descontar` atómico, con 409 si el stock no alcanza
+- [x] F4-01.5 `POST motos/{id}/reponer`, que reactiva las motos agotadas
+- [x] F4-01.6 409 al borrar una moto con ventas o mantenimientos
+
+### F4-03 Núcleo de validación (C)
+- [x] F4-03.1 `nucleo/validacion.php` con `campoTexto`, `campoEntero` y `campoDecimal`
+- [x] F4-03.2 `esDuplicado`, `esClaveForanea` y `actorDeSesion` en el núcleo compartido
+
+### F4-04 README y pruebas (C, P)
+- [ ] F4-04.1 Documentar motos y clientes en `04_API_REST/README.md`
+- [ ] F4-04.2 Pruebas en Postman: por endpoint un caso exitoso y uno de error, más 401 y 403
+
+### F4-05 Cierre de la fase (L)
+- [ ] F4-05.1 Revisar que la bitácora registra los descuentos y las reposiciones
+- [ ] F4-05.2 Actualizar `CHANGELOG.md` con `[0.4.0]` y marcar la fase como cerrada
+
+---
+
 ## Fases siguientes (por detallar al abrir cada una)
 
 - Fase 5 – Servicio SOAP y WSDL
