@@ -105,7 +105,7 @@ Marca y modelo son campos de texto. El diccionario de datos y el diagrama ER se 
 
 ## 8. Reglas de negocio
 
-1. **Motos:** inventario por referencia con cantidad; no se distingue nueva o usada. Stock negativo y reservas no existen.
+1. **Motos:** inventario por referencia con cantidad; no se distingue nueva o usada. Stock negativo y reservas no existen. El estado se deriva del stock: "Disponible" con stock mayor que 0 y "Agotada" con 0; "Inactiva" es el único que se fija a mano y sirve para desactivar una referencia.
 2. **Descuento de stock:** `UPDATE motos SET stock = stock - :c WHERE id = :id AND stock >= :c`. Si afecta 0 filas, error 409. Si el stock llega a 0, el estado pasa a "Agotada".
 3. **Eliminar moto:** borrado físico; la clave foránea lo impide si hay ventas o mantenimientos y la API responde 409 controlado. El estado "Inactiva" sirve para desactivar. Solo el administrador elimina.
 4. **Clientes:** documento único; validación básica (campos obligatorios, longitud, correo con `filter_var`). Su historial son solo sus ventas.

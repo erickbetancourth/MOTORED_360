@@ -60,7 +60,7 @@ function crearUsuario(array $sesion): void
         ]);
     } catch (PDOException $e) {
         if (esDuplicado($e)) {
-            registrarActividad(actor($sesion), 'crear_usuario', 'usuarios', 'fallido', 'usuario duplicado: ' . $usuario);
+            registrarActividad(actorDeSesion($sesion), 'crear_usuario', 'usuarios', 'fallido', 'usuario duplicado: ' . $usuario);
 
             throw new ErrorHttp('Ya existe un usuario con ese nombre de usuario.', 409);
         }
@@ -70,7 +70,7 @@ function crearUsuario(array $sesion): void
 
     $id = (int) conexion()->lastInsertId();
 
-    registrarActividad(actor($sesion), 'crear_usuario', 'usuarios', 'exitoso', 'id: ' . $id);
+    registrarActividad(actorDeSesion($sesion), 'crear_usuario', 'usuarios', 'exitoso', 'id: ' . $id);
 
     responder([
         'id' => $id,
@@ -138,7 +138,7 @@ function actualizarUsuario(array $sesion, int $id): void
         throw $e;
     }
 
-    registrarActividad(actor($sesion), 'actualizar_usuario', 'usuarios/' . $id, 'exitoso');
+    registrarActividad(actorDeSesion($sesion), 'actualizar_usuario', 'usuarios/' . $id, 'exitoso');
 
     responder(buscarUsuario($id));
 }
@@ -147,7 +147,7 @@ function eliminarUsuario(array $sesion, int $id): void
 {
     buscarUsuario($id);
 
-    if ($id === actor($sesion)) {
+    if ($id === actorDeSesion($sesion)) {
         throw new ErrorHttp('No puede eliminar su propio usuario.', 409);
     }
 
@@ -157,7 +157,7 @@ function eliminarUsuario(array $sesion, int $id): void
         $sentencia->execute(['id' => $id]);
     } catch (PDOException $e) {
         if (esClaveForanea($e)) {
-            registrarActividad(actor($sesion), 'eliminar_usuario', 'usuarios/' . $id, 'fallido', 'tiene registros asociados');
+            registrarActividad(actorDeSesion($sesion), 'eliminar_usuario', 'usuarios/' . $id, 'fallido', 'tiene registros asociados');
 
             throw new ErrorHttp('No se puede eliminar: el usuario tiene ventas o mantenimientos registrados.', 409);
         }
@@ -165,7 +165,7 @@ function eliminarUsuario(array $sesion, int $id): void
         throw $e;
     }
 
-    registrarActividad(actor($sesion), 'eliminar_usuario', 'usuarios/' . $id, 'exitoso');
+    registrarActividad(actorDeSesion($sesion), 'eliminar_usuario', 'usuarios/' . $id, 'exitoso');
 
     responderSinContenido();
 }
@@ -186,24 +186,6 @@ function buscarUsuario(int $id): array
     }
 
     return $fila;
-}
-
-/**
- * @param array<string, mixed> $datos
- */
-function campoTexto(array $datos, string $campo, string $etiqueta, int $minimo, int $maximo): string
-{
-    $valor = trim((string) ($datos[$campo] ?? ''));
-    $largo = strlen($valor);
-
-    if ($largo < $minimo || $largo > $maximo) {
-        throw new ErrorHttp(
-            sprintf('El campo %s debe tener entre %d y %d caracteres.', $etiqueta, $minimo, $maximo),
-            400
-        );
-    }
-
-    return $valor;
 }
 
 /**
@@ -236,26 +218,4 @@ function activoValido(array $datos, bool $porDefecto): int
     }
 
     return $activo ? 1 : 0;
-}
-
-/**
- * Identificador del usuario que ejecuta la operación, según el token.
- *
- * @param array<string, mixed> $sesion
- */
-function actor(array $sesion): int
-{
-    return (int) ($sesion['sub'] ?? 0);
-}
-
-function esDuplicado(PDOException $e): bool
-{
-    return (int) ($e->errorInfo[1] ?? 0) === 1062
-        || str_contains(strtoupper($e->getMessage()), 'UNIQUE');
-}
-
-function esClaveForanea(PDOException $e): bool
-{
-    return (int) ($e->errorInfo[1] ?? 0) === 1451
-        || str_contains(strtoupper($e->getMessage()), 'FOREIGN KEY');
 }

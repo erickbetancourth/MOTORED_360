@@ -2,8 +2,8 @@
 
 Cada fase solo depende de fases anteriores (SDD, sección 14). Marcar con `[x]` al terminar y registrar en `CHANGELOG.md`.
 
-**Fase en curso:** Fase 3 – Núcleo y seguridad
-**Depende de:** Fase 0, Fase 1 (diferida) y Fase 2
+**Fase en curso:** Fase 4 – API REST de inventario y clientes
+**Depende de:** Fase 0, Fase 1 (diferida), Fase 2 y Fase 3
 **Responsables:** SDD y logística (L), Construcción con agentes de IA (C), Pruebas (P), Documentación (D)
 
 > Fase 0 cerrada el 30 de noviembre de 2026 con la versión `[0.0.0]`. Queda pendiente fusionar
@@ -11,6 +11,7 @@ Cada fase solo depende de fases anteriores (SDD, sección 14). Marcar con `[x]` 
 > Fase 1 diferida al final del proyecto por decisión del equipo (30-11-2026): no contiene
 > construcción. La fase 2 toma el modelo de datos de la sección 7 del SDD.
 > Fase 2 cerrada el 1 de diciembre de 2026 con la versión `[0.2.0]`, verificada en Windows.
+> Fase 3 cerrada el 2 de diciembre de 2026 con la versión `[0.3.0]`, verificada en Windows.
 
 ---
 
@@ -197,18 +198,46 @@ El repositorio se clona dentro de `htdocs`, `composer install` funciona, las tre
 
 ### F3-04 Enrutador y pruebas (C, P)
 - [x] F3-04.1 Enrutador del front controller con rutas y 404 en JSON
-- [ ] F3-04.2 Pruebas en Postman: caso exitoso, 400, 401 sin token, 401 con token inválido, 403 por rol y 404
+- [x] F3-04.2 Pruebas en Postman: caso exitoso, 400, 401 sin token, 401 con token inválido, 403 por rol y 404
+  - _Confirmadas por el tester en Windows el 2 de diciembre de 2026._
 - [x] F3-04.3 Documentar los endpoints en `04_API_REST/README.md`
 
 ### F3-05 Cierre de la fase (L)
-- [ ] F3-05.1 Revisar que la bitácora quedó poblada con logins exitosos y fallidos
-- [ ] F3-05.2 Actualizar `CHANGELOG.md` con `[0.3.0]` y marcar la fase como cerrada
+- [x] F3-05.1 Revisar que la bitácora quedó poblada con logins exitosos y fallidos
+- [x] F3-05.2 Actualizar `CHANGELOG.md` con `[0.3.0]` y marcar la fase como cerrada
+
+---
+
+## Fase 4 – API REST de inventario y clientes
+
+**Objetivo:** endpoints de motos y clientes de la sección 9 del SDD, con validaciones, 409 controlados y `descontar`/`reponer` atómicos.
+
+**Depende de:** Fase 3. **Responsables:** C (código), P (pruebas).
+
+### F4-01 Motos (C)
+- [x] F4-01.1 `GET motos` y `GET motos/{id}` con los tres roles
+- [x] F4-01.2 `GET motos/{id}/disponibilidad` con stock, estado y disponible
+- [x] F4-01.3 `POST`, `PUT` y `DELETE` solo para administrador, con el estado derivado del stock
+- [x] F4-01.4 `POST motos/{id}/descontar` atómico, con 409 si el stock no alcanza
+- [x] F4-01.5 `POST motos/{id}/reponer`, que reactiva las motos agotadas
+- [x] F4-01.6 409 al borrar una moto con ventas o mantenimientos
+
+### F4-03 Núcleo de validación (C)
+- [x] F4-03.1 `nucleo/validacion.php` con `campoTexto`, `campoEntero` y `campoDecimal`
+- [x] F4-03.2 `esDuplicado`, `esClaveForanea` y `actorDeSesion` en el núcleo compartido
+
+### F4-04 README y pruebas (C, P)
+- [ ] F4-04.1 Documentar motos y clientes en `04_API_REST/README.md`
+- [ ] F4-04.2 Pruebas en Postman: por endpoint un caso exitoso y uno de error, más 401 y 403
+
+### F4-05 Cierre de la fase (L)
+- [ ] F4-05.1 Revisar que la bitácora registra los descuentos y las reposiciones
+- [ ] F4-05.2 Actualizar `CHANGELOG.md` con `[0.4.0]` y marcar la fase como cerrada
 
 ---
 
 ## Fases siguientes (por detallar al abrir cada una)
 
-- Fase 4 – API REST de inventario y clientes
 - Fase 5 – Servicio SOAP y WSDL
 - Fase 6 – Integración
 - Fase 7 – Cliente Python

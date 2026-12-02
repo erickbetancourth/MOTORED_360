@@ -29,6 +29,7 @@ require_once __DIR__ . '/errores.php';
 require_once __DIR__ . '/configuracion.php';
 require_once __DIR__ . '/bd.php';
 require_once __DIR__ . '/respuestas.php';
+require_once __DIR__ . '/validacion.php';
 require_once __DIR__ . '/jwt.php';
 require_once __DIR__ . '/autorizacion.php';
 require_once __DIR__ . '/bitacora.php';

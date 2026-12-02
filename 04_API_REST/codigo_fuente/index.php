@@ -13,6 +13,7 @@ require_once __DIR__ . '/nucleo/arranque.php';
 
 require_once __DIR__ . '/auth/login.php';
 require_once __DIR__ . '/usuarios/usuarios.php';
+require_once __DIR__ . '/motos/motos.php';
 
 $ruta = trim((string) ($_GET['ruta'] ?? ''), '/');
 $metodo = strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET'));
@@ -58,6 +59,67 @@ try {
 
         if ($metodo === 'DELETE') {
             eliminarUsuario($sesion, $id);
+        }
+
+        throw new ErrorHttp('Método no permitido para esta ruta.', 400);
+    }
+
+    if ($ruta === 'motos') {
+        $sesion = exigirRol(
+            $metodo === 'GET' ? ['administrador', 'vendedor', 'tecnico'] : ['administrador']
+        );
+
+        if ($metodo === 'GET') {
+            listarMotos();
+        }
+
+        if ($metodo === 'POST') {
+            crearMoto($sesion);
+        }
+
+        throw new ErrorHttp('Método no permitido para esta ruta.', 400);
+    }
+
+    if (preg_match('#^motos/(\d+)$#', $ruta, $partes) === 1) {
+        $id = (int) $partes[1];
+        $sesion = exigirRol(
+            $metodo === 'GET' ? ['administrador', 'vendedor', 'tecnico'] : ['administrador']
+        );
+
+        if ($metodo === 'GET') {
+            verMoto($id);
+        }
+
+        if ($metodo === 'PUT') {
+            actualizarMoto($sesion, $id);
+        }
+
+        if ($metodo === 'DELETE') {
+            eliminarMoto($sesion, $id);
+        }
+
+        throw new ErrorHttp('Método no permitido para esta ruta.', 400);
+    }
+
+    if (preg_match('#^motos/(\d+)/disponibilidad$#', $ruta, $partes) === 1) {
+        exigirRol(['administrador', 'vendedor', 'tecnico']);
+
+        if ($metodo === 'GET') {
+            disponibilidadMoto((int) $partes[1]);
+        }
+
+        throw new ErrorHttp('Método no permitido para esta ruta.', 400);
+    }
+
+    if (preg_match('#^motos/(\d+)/(descontar|reponer)$#', $ruta, $partes) === 1) {
+        $sesion = exigirRol(['administrador', 'vendedor']);
+
+        if ($metodo === 'POST' && $partes[2] === 'descontar') {
+            descontarStock($sesion, (int) $partes[1]);
+        }
+
+        if ($metodo === 'POST' && $partes[2] === 'reponer') {
+            reponerStock($sesion, (int) $partes[1]);
         }
 
         throw new ErrorHttp('Método no permitido para esta ruta.', 400);
