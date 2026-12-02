@@ -6,10 +6,11 @@ Formato: Keep a Changelog. Versiones: 0.<fase>.0 al cerrar cada fase.
 ### Añadido
 - Fase 4: `GET/POST motos`, `GET/PUT/DELETE motos/{id}` y `GET motos/{id}/disponibilidad`.
 - Fase 4: `POST motos/{id}/descontar` y `POST motos/{id}/reponer`, atómicos, con el estado derivado del stock.
+- Fase 4: `GET/POST clientes`, `GET/PUT/DELETE clientes/{id}` y `GET clientes/{id}/ventas`.
 - Fase 4: `nucleo/validacion.php` con `campoTexto`, `campoEntero` y `campoDecimal`.
 
 ### Cambiado
-- Fase 3 cerrada con `[0.3.0]`; los endpoints de motos añaden la tabla de roles al README de la API.
+- Fase 3 cerrada con `[0.3.0]`; los endpoints de motos y clientes añaden la tabla de roles al README de la API.
 - `esDuplicado`, `esClaveForanea` y `actorDeSesion` pasan al núcleo compartido.
 
 ### Corregido

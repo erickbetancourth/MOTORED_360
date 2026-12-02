@@ -14,6 +14,7 @@ require_once __DIR__ . '/nucleo/arranque.php';
 require_once __DIR__ . '/auth/login.php';
 require_once __DIR__ . '/usuarios/usuarios.php';
 require_once __DIR__ . '/motos/motos.php';
+require_once __DIR__ . '/clientes/clientes.php';
 
 $ruta = trim((string) ($_GET['ruta'] ?? ''), '/');
 $metodo = strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET'));
@@ -120,6 +121,55 @@ try {
 
         if ($metodo === 'POST' && $partes[2] === 'reponer') {
             reponerStock($sesion, (int) $partes[1]);
+        }
+
+        throw new ErrorHttp('Método no permitido para esta ruta.', 400);
+    }
+
+    if ($ruta === 'clientes') {
+        $sesion = exigirRol(
+            $metodo === 'GET' ? ['administrador', 'vendedor', 'tecnico'] : ['administrador', 'vendedor']
+        );
+
+        if ($metodo === 'GET') {
+            listarClientes();
+        }
+
+        if ($metodo === 'POST') {
+            crearCliente($sesion);
+        }
+
+        throw new ErrorHttp('Método no permitido para esta ruta.', 400);
+    }
+
+    if (preg_match('#^clientes/(\d+)$#', $ruta, $partes) === 1) {
+        $id = (int) $partes[1];
+        $sesion = exigirRol(match ($metodo) {
+            'PUT' => ['administrador', 'vendedor'],
+            'DELETE' => ['administrador'],
+            default => ['administrador', 'vendedor', 'tecnico'],
+        });
+
+        if ($metodo === 'GET') {
+            verCliente($id);
+        }
+
+        if ($metodo === 'PUT') {
+            actualizarCliente($sesion, $id);
+        }
+
+        if ($metodo === 'DELETE') {
+            eliminarCliente($sesion, $id);
+        }
+
+        throw new ErrorHttp('Método no permitido para esta ruta.', 400);
+    }
+
+    if (preg_match('#^clientes/(\d+)/ventas$#', $ruta, $partes) === 1) {
+        exigirRol(['administrador', 'vendedor']);
+
+        if ($metodo === 'GET') {
+            ventasDeCliente((int) $partes[1]);
         }
 
         throw new ErrorHttp('Método no permitido para esta ruta.', 400);
