@@ -5,8 +5,8 @@ Base pública: `/motored360/api/`.
 
 ## Estado
 
-Fase 3 cerrada con `[0.3.0]`. Fase 4 en curso: motos construidas; faltan clientes (F4-02), las pruebas en
-Postman (F4-04.2) y el cierre de la fase.
+Fase 3 cerrada con `[0.3.0]`. Fase 4 en curso: motos y clientes construidos; faltan las
+pruebas en Postman (F4-04.2) y el cierre de la fase.
 
 "Todos" significa cualquier rol autenticado: administrador, vendedor o técnico.
 
@@ -29,6 +29,12 @@ Postman (F4-04.2) y el cierre de la fase.
 | `DELETE` | `api/motos/{id}` | administrador | Elimina; 409 si tiene ventas o mantenimientos |
 | `POST` | `api/motos/{id}/descontar` | administrador, vendedor | Descuento atómico; 409 si el stock no alcanza |
 | `POST` | `api/motos/{id}/reponer` | administrador, vendedor | Suma stock y reactiva las motos agotadas |
+| `GET` | `api/clientes` | todos | Lista los clientes por nombre |
+| `GET` | `api/clientes/{id}` | todos | Consulta un cliente |
+| `GET` | `api/clientes/{id}/ventas` | administrador, vendedor | Historial de compras del cliente |
+| `POST` | `api/clientes` | administrador, vendedor | Crea un cliente y responde 201 |
+| `PUT` | `api/clientes/{id}` | administrador, vendedor | Actualiza solo los campos enviados |
+| `DELETE` | `api/clientes/{id}` | administrador | Elimina; 409 si tiene ventas |
 
 Ejemplo de login:
 
@@ -99,6 +105,20 @@ Ambas responden la moto completa. `descontar` es un `UPDATE` condicionado por
 `stock >= cantidad`: si no alcanza, o si la moto está Inactiva, responde 409. `reponer`
 devuelve a "Disponible" una moto que estaba "Agotada".
 
+### Clientes
+
+```
+POST /motored360/api/clientes
+Authorization: Bearer <token de administrador o vendedor>
+Content-Type: application/json
+
+{"documento": "1020304050", "nombre": "Pedro Ramírez", "telefono": "3001112233", "correo": "pedro@ejemplo.com"}
+```
+
+El documento es único (409 si se repite) y el correo se valida con `filter_var`. El
+historial `GET api/clientes/{id}/ventas` devuelve las ventas del cliente con la marca y el
+modelo de la moto.
+
 ## Errores
 
 | Código | Cuándo |
@@ -106,8 +126,8 @@ devuelve a "Disponible" una moto que estaba "Agotada".
 | 400 | Cuerpo inválido, campo faltante o fuera de rango, rol o estado desconocido, método no permitido en una ruta existente |
 | 401 | Falta el token, el token es inválido o expiró, o las credenciales del login no coinciden |
 | 403 | El token es válido pero el rol no tiene permiso, o el usuario está inactivo |
-| 404 | La ruta, el usuario o la moto no existen |
-| 409 | Usuario duplicado, registro con ventas o mantenimientos, stock insuficiente, o intento de borrar el propio usuario |
+| 404 | La ruta, el usuario, la moto o el cliente no existen |
+| 409 | Usuario o documento duplicado, registro con ventas o mantenimientos, stock insuficiente, o intento de borrar el propio usuario |
 | 500 | Error interno; nunca expone SQL, trazas ni credenciales |
 
 Los mensajes de validación del CRUD son genéricos: no distinguen si el usuario existe
