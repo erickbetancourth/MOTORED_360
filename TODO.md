@@ -2,8 +2,8 @@
 
 Cada fase solo depende de fases anteriores (SDD, sección 14). Marcar con `[x]` al terminar y registrar en `CHANGELOG.md`.
 
-**Fase en curso:** Fase 3 – Núcleo y seguridad
-**Depende de:** Fase 0, Fase 1 (diferida) y Fase 2
+**Fase en curso:** Fase 4 – API REST de inventario y clientes
+**Depende de:** Fase 0, Fase 1 (diferida), Fase 2 y Fase 3
 **Responsables:** SDD y logística (L), Construcción con agentes de IA (C), Pruebas (P), Documentación (D)
 
 > Fase 0 cerrada el 30 de noviembre de 2026 con la versión `[0.0.0]`. Queda pendiente fusionar
@@ -11,6 +11,7 @@ Cada fase solo depende de fases anteriores (SDD, sección 14). Marcar con `[x]` 
 > Fase 1 diferida al final del proyecto por decisión del equipo (30-11-2026): no contiene
 > construcción. La fase 2 toma el modelo de datos de la sección 7 del SDD.
 > Fase 2 cerrada el 1 de diciembre de 2026 con la versión `[0.2.0]`, verificada en Windows.
+> Fase 3 cerrada el 2 de diciembre de 2026 con la versión `[0.3.0]`, verificada en Windows.
 
 ---
 
@@ -197,18 +198,18 @@ El repositorio se clona dentro de `htdocs`, `composer install` funciona, las tre
 
 ### F3-04 Enrutador y pruebas (C, P)
 - [x] F3-04.1 Enrutador del front controller con rutas y 404 en JSON
-- [ ] F3-04.2 Pruebas en Postman: caso exitoso, 400, 401 sin token, 401 con token inválido, 403 por rol y 404
+- [x] F3-04.2 Pruebas en Postman: caso exitoso, 400, 401 sin token, 401 con token inválido, 403 por rol y 404
+  - _Confirmadas por el tester en Windows el 2 de diciembre de 2026._
 - [x] F3-04.3 Documentar los endpoints en `04_API_REST/README.md`
 
 ### F3-05 Cierre de la fase (L)
-- [ ] F3-05.1 Revisar que la bitácora quedó poblada con logins exitosos y fallidos
-- [ ] F3-05.2 Actualizar `CHANGELOG.md` con `[0.3.0]` y marcar la fase como cerrada
+- [x] F3-05.1 Revisar que la bitácora quedó poblada con logins exitosos y fallidos
+- [x] F3-05.2 Actualizar `CHANGELOG.md` con `[0.3.0]` y marcar la fase como cerrada
 
 ---
 
 ## Fases siguientes (por detallar al abrir cada una)
 
-- Fase 4 – API REST de inventario y clientes
 - Fase 5 – Servicio SOAP y WSDL
 - Fase 6 – Integración
 - Fase 7 – Cliente Python

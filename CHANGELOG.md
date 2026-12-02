@@ -1,8 +1,7 @@
 # Changelog
 Formato: Keep a Changelog. Versiones: 0.<fase>.0 al cerrar cada fase.
 
-## [Sin publicar]
-
+## [0.3.0] - 2026-12-02
 ### Añadido
 - Fase 3: núcleo compartido (`configuracion.php`, `bd.php`, `respuestas.php`, `jwt.php`, `autorizacion.php`, `bitacora.php`, `errores.php`, `arranque.php`).
 - Fase 3: `POST auth/login` con `password_verify()`, bitácora de intentos y errores 400, 401 y 403.
