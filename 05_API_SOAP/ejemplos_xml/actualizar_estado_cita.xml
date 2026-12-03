@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Mantenimiento: cambia el estado. Valores: Programada, Finalizada o Cancelada. -->
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:tns="http://motored360.local/soap">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <tns:actualizarEstadoCita>
+      <citaId>1</citaId>
+      <estado>Finalizada</estado>
+    </tns:actualizarEstadoCita>
+  </soapenv:Body>
+</soapenv:Envelope>

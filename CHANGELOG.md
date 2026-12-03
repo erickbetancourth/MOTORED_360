@@ -4,6 +4,16 @@ Formato: Keep a Changelog. Versiones: 0.<fase>.0 al cerrar cada fase.
 ## [Sin publicar]
 
 ### Añadido
+- Fase 5: `servicio.wsdl` rpc/literal escrito a mano con las ocho operaciones de Ventas y Mantenimiento.
+- Fase 5: operaciones SOAP `registrarVenta`, `confirmarVenta`, `cancelarVenta`, `consultarVenta` y `listarVentas`.
+- Fase 5: operaciones SOAP `registrarCita`, `actualizarEstadoCita` y `consultarHistorialMoto`.
+- Fase 5: WSDL publicado en `GET /motored360/soap/?wsdl` y ejemplos XML en `05_API_SOAP/ejemplos_xml/`.
+
+### Cambiado
+- `confirmarVenta` solo cambia el estado: el descuento de stock lo hace REST `descontar` en el flujo integrado (SDD §8.5 y §19.10).
+
+## [0.4.0] - 2026-12-03
+### Añadido
 - Fase 4: `GET/POST motos`, `GET/PUT/DELETE motos/{id}` y `GET motos/{id}/disponibilidad`.
 - Fase 4: `POST motos/{id}/descontar` y `POST motos/{id}/reponer`, atómicos, con el estado derivado del stock.
 - Fase 4: `GET/POST clientes`, `GET/PUT/DELETE clientes/{id}` y `GET clientes/{id}/ventas`.

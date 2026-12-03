@@ -1,0 +1,265 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  MOTORED 360 - Contrato del servicio SOAP.
+  Estilo rpc/literal, escrito a mano. Namespace objetivo:
+  http://motored360.local/soap
+
+  Cada operacion recibe sus parametros como partes de mensaje (una parte por
+  argumento) y devuelve una unica parte llamada "return". Con SoapServer de PHP
+  en modo WSDL, cada parte de entrada se convierte en un argumento del metodo.
+-->
+<definitions name="Motored360"
+             targetNamespace="http://motored360.local/soap"
+             xmlns="http://schemas.xmlsoap.org/wsdl/"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:tns="http://motored360.local/soap"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+  <!-- ============================ Tipos ============================ -->
+  <types>
+    <xsd:schema targetNamespace="http://motored360.local/soap"
+                elementFormDefault="unqualified"
+                attributeFormDefault="unqualified">
+
+      <xsd:complexType name="Venta">
+        <xsd:sequence>
+          <xsd:element name="id" type="xsd:int"/>
+          <xsd:element name="clienteId" type="xsd:int"/>
+          <xsd:element name="motoId" type="xsd:int"/>
+          <xsd:element name="cantidad" type="xsd:int"/>
+          <xsd:element name="precioUnitario" type="xsd:decimal"/>
+          <xsd:element name="total" type="xsd:decimal"/>
+          <xsd:element name="estado" type="xsd:string"/>
+          <xsd:element name="fecha" type="xsd:dateTime"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <xsd:complexType name="ListaVentas">
+        <xsd:sequence>
+          <xsd:element name="venta" type="tns:Venta" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <xsd:complexType name="Cita">
+        <xsd:sequence>
+          <xsd:element name="id" type="xsd:int"/>
+          <xsd:element name="motoId" type="xsd:int"/>
+          <xsd:element name="tipoServicio" type="xsd:string"/>
+          <xsd:element name="fechaCita" type="xsd:dateTime"/>
+          <xsd:element name="estado" type="xsd:string"/>
+          <xsd:element name="observaciones" type="xsd:string"/>
+          <xsd:element name="usuarioId" type="xsd:int"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+      <xsd:complexType name="ListaCitas">
+        <xsd:sequence>
+          <xsd:element name="cita" type="tns:Cita" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+      </xsd:complexType>
+
+    </xsd:schema>
+  </types>
+
+  <!-- ========================== Mensajes =========================== -->
+  <!-- Ventas -->
+  <message name="registrarVentaEntrada">
+    <part name="clienteId" type="xsd:int"/>
+    <part name="motoId" type="xsd:int"/>
+    <part name="cantidad" type="xsd:int"/>
+  </message>
+  <message name="registrarVentaSalida">
+    <part name="return" type="tns:Venta"/>
+  </message>
+
+  <message name="confirmarVentaEntrada">
+    <part name="ventaId" type="xsd:int"/>
+  </message>
+  <message name="confirmarVentaSalida">
+    <part name="return" type="tns:Venta"/>
+  </message>
+
+  <message name="cancelarVentaEntrada">
+    <part name="ventaId" type="xsd:int"/>
+  </message>
+  <message name="cancelarVentaSalida">
+    <part name="return" type="tns:Venta"/>
+  </message>
+
+  <message name="consultarVentaEntrada">
+    <part name="ventaId" type="xsd:int"/>
+  </message>
+  <message name="consultarVentaSalida">
+    <part name="return" type="tns:Venta"/>
+  </message>
+
+  <message name="listarVentasEntrada"/>
+  <message name="listarVentasSalida">
+    <part name="return" type="tns:ListaVentas"/>
+  </message>
+
+  <!-- Mantenimiento -->
+  <message name="registrarCitaEntrada">
+    <part name="motoId" type="xsd:int"/>
+    <part name="tipoServicio" type="xsd:string"/>
+    <part name="fechaCita" type="xsd:dateTime"/>
+    <part name="observaciones" type="xsd:string"/>
+  </message>
+  <message name="registrarCitaSalida">
+    <part name="return" type="tns:Cita"/>
+  </message>
+
+  <message name="actualizarEstadoCitaEntrada">
+    <part name="citaId" type="xsd:int"/>
+    <part name="estado" type="xsd:string"/>
+  </message>
+  <message name="actualizarEstadoCitaSalida">
+    <part name="return" type="tns:Cita"/>
+  </message>
+
+  <message name="consultarHistorialMotoEntrada">
+    <part name="motoId" type="xsd:int"/>
+  </message>
+  <message name="consultarHistorialMotoSalida">
+    <part name="return" type="tns:ListaCitas"/>
+  </message>
+
+  <!-- =========================== PortType ========================== -->
+  <portType name="Motored360PortType">
+
+    <operation name="registrarVenta">
+      <input message="tns:registrarVentaEntrada"/>
+      <output message="tns:registrarVentaSalida"/>
+    </operation>
+
+    <operation name="confirmarVenta">
+      <input message="tns:confirmarVentaEntrada"/>
+      <output message="tns:confirmarVentaSalida"/>
+    </operation>
+
+    <operation name="cancelarVenta">
+      <input message="tns:cancelarVentaEntrada"/>
+      <output message="tns:cancelarVentaSalida"/>
+    </operation>
+
+    <operation name="consultarVenta">
+      <input message="tns:consultarVentaEntrada"/>
+      <output message="tns:consultarVentaSalida"/>
+    </operation>
+
+    <operation name="listarVentas">
+      <input message="tns:listarVentasEntrada"/>
+      <output message="tns:listarVentasSalida"/>
+    </operation>
+
+    <operation name="registrarCita">
+      <input message="tns:registrarCitaEntrada"/>
+      <output message="tns:registrarCitaSalida"/>
+    </operation>
+
+    <operation name="actualizarEstadoCita">
+      <input message="tns:actualizarEstadoCitaEntrada"/>
+      <output message="tns:actualizarEstadoCitaSalida"/>
+    </operation>
+
+    <operation name="consultarHistorialMoto">
+      <input message="tns:consultarHistorialMotoEntrada"/>
+      <output message="tns:consultarHistorialMotoSalida"/>
+    </operation>
+
+  </portType>
+
+  <!-- =========================== Binding =========================== -->
+  <binding name="Motored360Binding" type="tns:Motored360PortType">
+    <soap:binding style="rpc" transport="http://schemas.xmlsoap.org/soap/http"/>
+
+    <operation name="registrarVenta">
+      <soap:operation soapAction="http://motored360.local/soap/registrarVenta"/>
+      <input>
+        <soap:body use="literal" namespace="http://motored360.local/soap"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="http://motored360.local/soap"/>
+      </output>
+    </operation>
+
+    <operation name="confirmarVenta">
+      <soap:operation soapAction="http://motored360.local/soap/confirmarVenta"/>
+      <input>
+        <soap:body use="literal" namespace="http://motored360.local/soap"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="http://motored360.local/soap"/>
+      </output>
+    </operation>
+
+    <operation name="cancelarVenta">
+      <soap:operation soapAction="http://motored360.local/soap/cancelarVenta"/>
+      <input>
+        <soap:body use="literal" namespace="http://motored360.local/soap"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="http://motored360.local/soap"/>
+      </output>
+    </operation>
+
+    <operation name="consultarVenta">
+      <soap:operation soapAction="http://motored360.local/soap/consultarVenta"/>
+      <input>
+        <soap:body use="literal" namespace="http://motored360.local/soap"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="http://motored360.local/soap"/>
+      </output>
+    </operation>
+
+    <operation name="listarVentas">
+      <soap:operation soapAction="http://motored360.local/soap/listarVentas"/>
+      <input>
+        <soap:body use="literal" namespace="http://motored360.local/soap"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="http://motored360.local/soap"/>
+      </output>
+    </operation>
+
+    <operation name="registrarCita">
+      <soap:operation soapAction="http://motored360.local/soap/registrarCita"/>
+      <input>
+        <soap:body use="literal" namespace="http://motored360.local/soap"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="http://motored360.local/soap"/>
+      </output>
+    </operation>
+
+    <operation name="actualizarEstadoCita">
+      <soap:operation soapAction="http://motored360.local/soap/actualizarEstadoCita"/>
+      <input>
+        <soap:body use="literal" namespace="http://motored360.local/soap"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="http://motored360.local/soap"/>
+      </output>
+    </operation>
+
+    <operation name="consultarHistorialMoto">
+      <soap:operation soapAction="http://motored360.local/soap/consultarHistorialMoto"/>
+      <input>
+        <soap:body use="literal" namespace="http://motored360.local/soap"/>
+      </input>
+      <output>
+        <soap:body use="literal" namespace="http://motored360.local/soap"/>
+      </output>
+    </operation>
+
+  </binding>
+
+  <!-- =========================== Servicio ========================== -->
+  <service name="Motored360Service">
+    <port name="Motored360Port" binding="tns:Motored360Binding">
+      <soap:address location="http://localhost/motored360/soap/"/>
+    </port>
+  </service>
+
+</definitions>

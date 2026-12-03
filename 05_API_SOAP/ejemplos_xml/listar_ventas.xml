@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ventas: lista todas las ventas. No lleva parametros. -->
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:tns="http://motored360.local/soap">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <tns:listarVentas/>
+  </soapenv:Body>
+</soapenv:Envelope>

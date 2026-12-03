@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Respuesta de registrarCita: la cita queda Programada. -->
+<SOAP-ENV:Envelope xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/"
+                   xmlns:ns1="http://motored360.local/soap">
+  <SOAP-ENV:Body>
+    <ns1:registrarCitaResponse>
+      <return>
+        <id>1</id>
+        <motoId>1</motoId>
+        <tipoServicio>Cambio de aceite</tipoServicio>
+        <fechaCita>2026-12-10T09:00:00</fechaCita>
+        <estado>Programada</estado>
+        <observaciones>Primer mantenimiento de la moto</observaciones>
+        <usuarioId>3</usuarioId>
+      </return>
+    </ns1:registrarCitaResponse>
+  </SOAP-ENV:Body>
+</SOAP-ENV:Envelope>
