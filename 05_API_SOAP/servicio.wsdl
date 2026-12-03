@@ -18,7 +18,7 @@
   <!-- ============================ Tipos ============================ -->
   <types>
     <xsd:schema targetNamespace="http://motored360.local/soap"
-                elementFormDefault="qualified"
+                elementFormDefault="unqualified"
                 attributeFormDefault="unqualified">
 
       <xsd:complexType name="Venta">

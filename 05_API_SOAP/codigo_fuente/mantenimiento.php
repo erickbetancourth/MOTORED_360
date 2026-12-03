@@ -149,9 +149,19 @@ function fechaEntradaSoap(mixed $valor): string
     foreach (['Y-m-d\TH:i:sP', 'Y-m-d\TH:i:s', 'Y-m-d H:i:s'] as $formato) {
         $fecha = DateTimeImmutable::createFromFormat($formato, $texto);
 
-        if ($fecha instanceof DateTimeImmutable) {
-            return $fecha->format('Y-m-d H:i:s');
+        if ($fecha === false) {
+            continue;
         }
+
+        // createFromFormat normaliza fechas imposibles (mes 13, dia 40); los
+        // avisos permiten rechazarlas en vez de guardar otra fecha.
+        $errores = DateTimeImmutable::getLastErrors();
+
+        if ($errores !== false && ($errores['warning_count'] > 0 || $errores['error_count'] > 0)) {
+            continue;
+        }
+
+        return $fecha->format('Y-m-d H:i:s');
     }
 
     throw new ErrorHttp(
