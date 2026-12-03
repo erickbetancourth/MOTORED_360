@@ -2,8 +2,8 @@
 
 Cada fase solo depende de fases anteriores (SDD, sección 14). Marcar con `[x]` al terminar y registrar en `CHANGELOG.md`.
 
-**Fase en curso:** Fase 4 – API REST de inventario y clientes
-**Depende de:** Fase 0, Fase 1 (diferida), Fase 2 y Fase 3
+**Fase en curso:** Fase 5 – Servicio SOAP y WSDL
+**Depende de:** Fase 0 a Fase 4
 **Responsables:** SDD y logística (L), Construcción con agentes de IA (C), Pruebas (P), Documentación (D)
 
 > Fase 0 cerrada el 30 de noviembre de 2026 con la versión `[0.0.0]`. Queda pendiente fusionar
@@ -12,6 +12,7 @@ Cada fase solo depende de fases anteriores (SDD, sección 14). Marcar con `[x]` 
 > construcción. La fase 2 toma el modelo de datos de la sección 7 del SDD.
 > Fase 2 cerrada el 1 de diciembre de 2026 con la versión `[0.2.0]`, verificada en Windows.
 > Fase 3 cerrada el 2 de diciembre de 2026 con la versión `[0.3.0]`, verificada en Windows.
+> Fase 4 cerrada el 3 de diciembre de 2026 con la versión `[0.4.0]`, verificada en Windows.
 
 ---
 
@@ -234,17 +235,49 @@ El repositorio se clona dentro de `htdocs`, `composer install` funciona, las tre
 
 ### F4-04 README y pruebas (C, P)
 - [x] F4-04.1 Documentar motos y clientes en `04_API_REST/README.md`
-- [ ] F4-04.2 Pruebas en Postman: por endpoint un caso exitoso y uno de error, más 401 y 403
+- [x] F4-04.2 Pruebas en Postman: por endpoint un caso exitoso y uno de error, más 401 y 403
+  - _Confirmadas por el tester en Windows el 3 de diciembre de 2026._
 
 ### F4-05 Cierre de la fase (L)
-- [ ] F4-05.1 Revisar que la bitácora registra los descuentos y las reposiciones
-- [ ] F4-05.2 Actualizar `CHANGELOG.md` con `[0.4.0]` y marcar la fase como cerrada
+- [x] F4-05.1 Revisar que la bitácora registra los descuentos y las reposiciones
+- [x] F4-05.2 Actualizar `CHANGELOG.md` con `[0.4.0]` y marcar la fase como cerrada
+
+---
+
+## Fase 5 – Servicio SOAP y WSDL
+
+**Objetivo:** `servicio.wsdl` escrito a mano (rpc/literal) y las ocho operaciones de Ventas y Mantenimiento, con `SoapFault` en lugar de errores HTTP.
+
+**Depende de:** Fase 4. **Responsables:** C (código), P (pruebas).
+
+### F5-01 WSDL y entrada SOAP (C)
+- [ ] F5-01.1 `05_API_SOAP/servicio.wsdl` rpc/literal con las ocho operaciones
+- [ ] F5-01.2 `servicio.php` con `SoapServer`, el núcleo compartido y la caché de WSDL desactivada
+- [ ] F5-01.3 Traducción de `ErrorHttp` a los cinco `SoapFault` del SDD
+
+### F5-02 Ventas (C)
+- [ ] F5-02.1 `registrarVenta` valida cliente, moto y stock, y crea la venta Pendiente
+- [ ] F5-02.2 `confirmarVenta` y `cancelarVenta` con transiciones controladas
+- [ ] F5-02.3 `consultarVenta` y `listarVentas`
+
+### F5-03 Mantenimiento (C)
+- [ ] F5-03.1 `registrarCita` con fecha válida y cita Programada
+- [ ] F5-03.2 `actualizarEstadoCita` con los tres estados
+- [ ] F5-03.3 `consultarHistorialMoto` por moto
+
+### F5-04 Documentación y pruebas (C, P)
+- [ ] F5-04.1 README con la tabla de operaciones y XML de ejemplo en `ejemplos_xml/`
+- [ ] F5-04.2 Pruebas en Postman con XML crudo: éxito, `Client.Autenticacion`, `Client.Autorizacion`, `Client.Validacion` y `Client.NoEncontrado`
+
+### F5-05 Cierre de la fase (L)
+- [ ] F5-05.1 Verificar en Windows que la cabecera `Authorization` llega al servicio SOAP
+- [ ] F5-05.2 Actualizar `CHANGELOG.md` con `[0.5.0]` y marcar la fase como cerrada
 
 ---
 
 ## Fases siguientes (por detallar al abrir cada una)
 
-- Fase 5 – Servicio SOAP y WSDL
+- Fase 6 – Integración
 - Fase 6 – Integración
 - Fase 7 – Cliente Python
 - Fase 8 – Pruebas y evidencias de seguridad

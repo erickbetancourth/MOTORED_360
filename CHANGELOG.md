@@ -3,6 +3,7 @@ Formato: Keep a Changelog. Versiones: 0.<fase>.0 al cerrar cada fase.
 
 ## [Sin publicar]
 
+## [0.4.0] - 2026-12-03
 ### Añadido
 - Fase 4: `GET/POST motos`, `GET/PUT/DELETE motos/{id}` y `GET motos/{id}/disponibilidad`.
 - Fase 4: `POST motos/{id}/descontar` y `POST motos/{id}/reponer`, atómicos, con el estado derivado del stock.
