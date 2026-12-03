@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ventas: consulta una venta por id. -->
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:tns="http://motored360.local/soap">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <tns:consultarVenta>
+      <ventaId>1</ventaId>
+    </tns:consultarVenta>
+  </soapenv:Body>
+</soapenv:Envelope>

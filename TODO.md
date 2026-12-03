@@ -251,22 +251,22 @@ El repositorio se clona dentro de `htdocs`, `composer install` funciona, las tre
 **Depende de:** Fase 4. **Responsables:** C (código), P (pruebas).
 
 ### F5-01 WSDL y entrada SOAP (C)
-- [ ] F5-01.1 `05_API_SOAP/servicio.wsdl` rpc/literal con las ocho operaciones
-- [ ] F5-01.2 `servicio.php` con `SoapServer`, el núcleo compartido y la caché de WSDL desactivada
-- [ ] F5-01.3 Traducción de `ErrorHttp` a los cinco `SoapFault` del SDD
+- [x] F5-01.1 `05_API_SOAP/servicio.wsdl` rpc/literal con las ocho operaciones
+- [x] F5-01.2 `servicio.php` con `SoapServer`, el núcleo compartido y la caché de WSDL desactivada
+- [x] F5-01.3 Traducción de `ErrorHttp` a los cinco `SoapFault` del SDD
 
 ### F5-02 Ventas (C)
-- [ ] F5-02.1 `registrarVenta` valida cliente, moto y stock, y crea la venta Pendiente
-- [ ] F5-02.2 `confirmarVenta` y `cancelarVenta` con transiciones controladas
-- [ ] F5-02.3 `consultarVenta` y `listarVentas`
+- [x] F5-02.1 `registrarVenta` valida cliente, moto y stock, y crea la venta Pendiente
+- [x] F5-02.2 `confirmarVenta` y `cancelarVenta` con transiciones controladas
+- [x] F5-02.3 `consultarVenta` y `listarVentas`
 
 ### F5-03 Mantenimiento (C)
-- [ ] F5-03.1 `registrarCita` con fecha válida y cita Programada
-- [ ] F5-03.2 `actualizarEstadoCita` con los tres estados
-- [ ] F5-03.3 `consultarHistorialMoto` por moto
+- [x] F5-03.1 `registrarCita` con fecha válida y cita Programada
+- [x] F5-03.2 `actualizarEstadoCita` con los tres estados
+- [x] F5-03.3 `consultarHistorialMoto` por moto
 
 ### F5-04 Documentación y pruebas (C, P)
-- [ ] F5-04.1 README con la tabla de operaciones y XML de ejemplo en `ejemplos_xml/`
+- [x] F5-04.1 README con la tabla de operaciones y XML de ejemplo en `ejemplos_xml/`
 - [ ] F5-04.2 Pruebas en Postman con XML crudo: éxito, `Client.Autenticacion`, `Client.Autorizacion`, `Client.Validacion` y `Client.NoEncontrado`
 
 ### F5-05 Cierre de la fase (L)

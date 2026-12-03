@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Ventas: crea una venta Pendiente. Cabecera: Authorization: Bearer <token>. -->
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:tns="http://motored360.local/soap">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <tns:registrarVenta>
+      <clienteId>1</clienteId>
+      <motoId>1</motoId>
+      <cantidad>1</cantidad>
+    </tns:registrarVenta>
+  </soapenv:Body>
+</soapenv:Envelope>

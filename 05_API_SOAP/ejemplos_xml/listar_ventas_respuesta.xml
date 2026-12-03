@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Respuesta de listarVentas: cero o mas elementos venta. -->
+<SOAP-ENV:Envelope xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/"
+                   xmlns:ns1="http://motored360.local/soap">
+  <SOAP-ENV:Body>
+    <ns1:listarVentasResponse>
+      <return>
+        <venta>
+          <id>1</id>
+          <clienteId>1</clienteId>
+          <motoId>1</motoId>
+          <cantidad>1</cantidad>
+          <precioUnitario>8900000.00</precioUnitario>
+          <total>8900000.00</total>
+          <estado>Confirmada</estado>
+          <fecha>2026-12-03T10:30:00</fecha>
+        </venta>
+        <venta>
+          <id>2</id>
+          <clienteId>2</clienteId>
+          <motoId>2</motoId>
+          <cantidad>2</cantidad>
+          <precioUnitario>5200000.00</precioUnitario>
+          <total>10400000.00</total>
+          <estado>Pendiente</estado>
+          <fecha>2026-12-02T16:00:00</fecha>
+        </venta>
+      </return>
+    </ns1:listarVentasResponse>
+  </SOAP-ENV:Body>
+</SOAP-ENV:Envelope>

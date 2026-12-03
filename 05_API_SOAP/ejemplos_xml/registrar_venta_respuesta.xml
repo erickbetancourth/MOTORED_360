@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Respuesta de registrarVenta: una venta en estado Pendiente. -->
+<SOAP-ENV:Envelope xmlns:SOAP-ENV="http://schemas.xmlsoap.org/soap/envelope/"
+                   xmlns:ns1="http://motored360.local/soap">
+  <SOAP-ENV:Body>
+    <ns1:registrarVentaResponse>
+      <return>
+        <id>1</id>
+        <clienteId>1</clienteId>
+        <motoId>1</motoId>
+        <cantidad>1</cantidad>
+        <precioUnitario>8900000.00</precioUnitario>
+        <total>8900000.00</total>
+        <estado>Pendiente</estado>
+        <fecha>2026-12-03T10:30:00</fecha>
+      </return>
+    </ns1:registrarVentaResponse>
+  </SOAP-ENV:Body>
+</SOAP-ENV:Envelope>
