@@ -419,6 +419,8 @@ Estas decisiones son propuestas de este SDD, no vienen del cuestionario:
 10. **Descuento de stock en la venta.** La sección 8 decía que el inventario se descuenta al confirmar, pero el flujo integrado de la sección 12 descuenta por REST antes de `confirmarVenta`. Se resuelve a favor de la sección 12: `confirmarVenta` solo cambia el estado y el orquestador es quien descuenta y repone.
 11. **WSDL por URL.** Además del archivo `05_API_SOAP/servicio.wsdl`, el servicio publica el contrato en `GET /motored360/soap/?wsdl` para que Postman y `zeep` lo importen por URL. Es el mismo archivo, sin generación automática.
 12. **Reenvío del token en la fachada.** La fachada no emite tokens nuevos: reenvía tal cual la cabecera `Authorization: Bearer` del cliente hacia REST y SOAP (aprobado por el equipo el 4 de diciembre de 2026). Así la identidad del actor se mantiene en la bitácora de todos los servicios y no hace falta un mecanismo de tokens internos. La fachada valida el token una vez con `exigirRol()` para conocer al actor y rechazar pronto; cada servicio de destino lo vuelve a validar.
+13. **Código HTTP de los `SoapFault`.** `SoapServer` responde HTTP 500 cuando lanza un `SoapFault`, aunque el fallo sea de negocio (validación, autorización o recurso inexistente). El código real viaja en `faultcode`. La colección de Postman y las pruebas SOAP lo comprueban así; no se fuerza otro código HTTP porque el SDD no lo exige.
+14. **Evidencias sin secretos.** Las evidencias de seguridad no guardan tokens completos ni contraseñas reales: el token se muestra recortado y la respuesta del login se redacta con `<token recortado>` antes de versionarse.
 
 ## 20. Declaración de uso de IA
 

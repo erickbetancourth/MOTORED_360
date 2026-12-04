@@ -2,8 +2,8 @@
 
 Cada fase solo depende de fases anteriores (SDD, sección 14). Marcar con `[x]` al terminar y registrar en `CHANGELOG.md`.
 
-**Fase en curso:** Fase 7 – Cliente Python
-**Depende de:** Fase 0 a Fase 6
+**Fase en curso:** Fase 8 – Pruebas y evidencias de seguridad
+**Depende de:** Fase 0 a Fase 7
 **Responsables:** SDD y logística (L), Construcción con agentes de IA (C), Pruebas (P), Documentación (D)
 
 > Fase 0 cerrada el 30 de noviembre de 2026 con la versión `[0.0.0]`. Queda pendiente fusionar
@@ -15,6 +15,7 @@ Cada fase solo depende de fases anteriores (SDD, sección 14). Marcar con `[x]` 
 > Fase 4 cerrada el 3 de diciembre de 2026 con la versión `[0.4.0]`, verificada en Windows.
 > Fase 5 cerrada el 4 de diciembre de 2026 con la versión `[0.5.0]`, verificada en Windows.
 > Fase 6 cerrada el 4 de diciembre de 2026 con la versión `[0.6.0]`, verificada en Windows.
+> Fase 7 cerrada el 4 de diciembre de 2026 con la versión `[0.7.0]`, verificada en Windows.
 
 ---
 
@@ -336,14 +337,44 @@ El repositorio se clona dentro de `htdocs`, `composer install` funciona, las tre
 
 ### F7-05 Documentación y pruebas (C, P)
 - [x] F7-05.1 README con instalación, configuración y uso del menú
-- [ ] F7-05.2 Demo de punta a punta con los tres servicios
+- [x] F7-05.2 Demo de punta a punta con los tres servicios
+  - _Confirmada por el tester en Windows el 4 de diciembre de 2026._
 
 ### F7-06 Cierre de la fase (L)
-- [ ] F7-06.1 Actualizar `CHANGELOG.md` con `[0.7.0]` y marcar la fase como cerrada
+- [x] F7-06.1 Actualizar `CHANGELOG.md` con `[0.7.0]` y marcar la fase como cerrada
+
+---
+
+## Fase 8 – Pruebas y evidencias de seguridad
+
+**Objetivo:** consolidar las pruebas de REST, SOAP y fachada, las matrices de pruebas y riesgos, las evidencias de acceso autorizado y no autorizado, y el informe de decisiones de seguridad.
+
+**Depende de:** Fase 7. **Responsables:** P (pruebas y evidencias), D (matrices e informe), L (cierre).
+
+### F8-01 Colección Postman y matriz de pruebas (P)
+- [x] F8-01.1 `09_PRUEBAS/coleccion_postman.json` con REST, SOAP en XML crudo y fachada
+- [x] F8-01.2 `09_PRUEBAS/matriz_pruebas.xlsx` con caso, rol, resultado esperado y obtenido
+- [x] F8-01.3 `09_PRUEBAS/pruebas_soap/` con los XML y su resultado
+
+### F8-02 Matriz de riesgos (D)
+- [x] F8-02.1 `07_SEGURIDAD/matriz_riesgos.xlsx` con probabilidad, impacto y mitigación
+
+### F8-03 Evidencias de seguridad (P)
+- [x] F8-03.1 Evidencias de acceso autorizado y no autorizado en `07_SEGURIDAD/`
+- [x] F8-03.2 Pruebas de inyección con entradas manipuladas
+- [x] F8-03.3 Matriz de roles de REST y SOAP
+- [x] F8-03.4 Análisis escrito de CSRF y MITM
+
+### F8-04 Revisión e informe (D)
+- [x] F8-04.1 Revisión de código por módulo registrada en la bitácora
+- [x] F8-04.2 Informe de decisiones de seguridad
+
+### F8-05 Cierre de la fase (L)
+- [ ] F8-05.1 Actualizar `CHANGELOG.md` con `[0.8.0]` y marcar la fase como cerrada
+  - _Pendiente de la confirmación del tester en Windows: ejecutar la colección en Postman y revisar las evidencias._
 
 ---
 
 ## Fases siguientes (por detallar al abrir cada una)
 
-- Fase 8 – Pruebas y evidencias de seguridad
 - Fase 9 – Documentación y sustentación

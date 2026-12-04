@@ -5,8 +5,9 @@ y la fachada de integración. Es el tercer lenguaje del sistema: demuestra inter
 
 ## Estado
 
-Fase 7: menú de consola con login, consultas y operaciones REST, operaciones SOAP
-y venta completa por la fachada, con manejo legible de errores.
+Fase 7 cerrada con la versión `[0.7.0]`: menú de consola con login, consultas y
+operaciones REST, operaciones SOAP con `zeep` y venta completa por la fachada,
+con manejo legible de errores, verificada en Windows.
 
 ## Requisitos
 

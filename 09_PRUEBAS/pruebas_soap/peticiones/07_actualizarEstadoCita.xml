@@ -1,0 +1,3 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tns="http://motored360.local/soap">  <soapenv:Body>    <tns:actualizarEstadoCita>      <citaId>1</citaId>
+      <estado>Finalizada</estado>
+    </tns:actualizarEstadoCita>  </soapenv:Body></soapenv:Envelope>

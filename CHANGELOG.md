@@ -4,6 +4,17 @@ Formato: Keep a Changelog. Versiones: 0.<fase>.0 al cerrar cada fase.
 ## [Sin publicar]
 
 ### Añadido
+- Fase 8: `09_PRUEBAS/coleccion_postman.json` con 40 peticiones de REST, SOAP en XML crudo y fachada, y tokens por rol.
+- Fase 8: `09_PRUEBAS/matriz_pruebas.xlsx` con 55 casos (colección, autenticación, autorización e inyección), resumen y matriz de roles.
+- Fase 8: `09_PRUEBAS/pruebas_soap/` con los 12 XML de las operaciones y `resultados.md` con las respuestas reales.
+- Fase 8: `07_SEGURIDAD/matriz_riesgos.xlsx` con 17 riesgos, probabilidad, impacto, mitigación y riesgo residual.
+- Fase 8: evidencias de autenticación, autorización e inyección generadas con peticiones reales y tokens recortados.
+- Fase 8: `07_SEGURIDAD/evidencias_pruebas/matriz_roles.md`, `analisis_csrf_mitm.md`, `revision_codigo.md` e `informe_decisiones_seguridad.md`.
+- Fase 8: README de `07_SEGURIDAD` y de `09_PRUEBAS`.
+- Fase 8: revisión de código por módulo registrada en la bitácora individual.
+
+## [0.7.0] - 2026-12-04
+### Añadido
 - Fase 7: cliente de consola en Python con menú de sesión, REST, SOAP (`zeep`) y fachada.
 - Fase 7: `06_APLICACION_CLIENTE/configuracion/configuracion.json` y `requirements.txt` con `requests` y `zeep`.
 - Fase 7: manejo legible de los errores HTTP y de los `SoapFault` (mensaje y código equivalente).

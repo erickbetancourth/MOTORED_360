@@ -1,0 +1,5 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tns="http://motored360.local/soap">  <soapenv:Body>    <tns:registrarCita>      <motoId>1</motoId>
+      <tipoServicio>Cambio de aceite</tipoServicio>
+      <fechaCita>2026-12-10T09:00:00</fechaCita>
+      <observaciones>Cita de prueba</observaciones>
+    </tns:registrarCita>  </soapenv:Body></soapenv:Envelope>
