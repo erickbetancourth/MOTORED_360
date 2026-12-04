@@ -133,4 +133,4 @@ vuelve a probar en Windows. Por eso la columna de Linux es informativa y no est�
 
 El equipo usa agentes de IA para construir el código y apoyar la documentación; las
 decisiones técnicas y éticas se justifican en el informe de decisiones de seguridad y en
-las reflexiones individuales (RA4).
+las reflexiones individuales. (RA4).
