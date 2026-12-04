@@ -2,8 +2,8 @@
 
 Cada fase solo depende de fases anteriores (SDD, sección 14). Marcar con `[x]` al terminar y registrar en `CHANGELOG.md`.
 
-**Fase en curso:** Fase 6 – Integración
-**Depende de:** Fase 0 a Fase 5
+**Fase en curso:** Fase 7 – Cliente Python
+**Depende de:** Fase 0 a Fase 6
 **Responsables:** SDD y logística (L), Construcción con agentes de IA (C), Pruebas (P), Documentación (D)
 
 > Fase 0 cerrada el 30 de noviembre de 2026 con la versión `[0.0.0]`. Queda pendiente fusionar
@@ -14,6 +14,7 @@ Cada fase solo depende de fases anteriores (SDD, sección 14). Marcar con `[x]` 
 > Fase 3 cerrada el 2 de diciembre de 2026 con la versión `[0.3.0]`, verificada en Windows.
 > Fase 4 cerrada el 3 de diciembre de 2026 con la versión `[0.4.0]`, verificada en Windows.
 > Fase 5 cerrada el 4 de diciembre de 2026 con la versión `[0.5.0]`, verificada en Windows.
+> Fase 6 cerrada el 4 de diciembre de 2026 con la versión `[0.6.0]`, verificada en Windows.
 
 ---
 
@@ -300,16 +301,49 @@ El repositorio se clona dentro de `htdocs`, `composer install` funciona, las tre
 - [x] F6-03.3 Diagrama de coreografía como representación, sin implementar
 
 ### F6-04 Pruebas (P)
-- [ ] F6-04.1 Postman: flujo feliz con la respuesta JSON consolidada
-- [ ] F6-04.2 Postman: fallo provocado en el paso 4 y en el paso 5, con la venta compensada y la bitácora registrada
+- [x] F6-04.1 Postman: flujo feliz con la respuesta JSON consolidada
+- [x] F6-04.2 Postman: fallo provocado en el paso 4 y en el paso 5, con la venta compensada y la bitácora registrada
+  - _Confirmadas por el tester en Windows el 4 de diciembre de 2026._
 
 ### F6-05 Cierre de la fase (L)
-- [ ] F6-05.1 Actualizar `CHANGELOG.md` con `[0.6.0]` y marcar la fase como cerrada
+- [x] F6-05.1 Actualizar `CHANGELOG.md` con `[0.6.0]` y marcar la fase como cerrada
+
+---
+
+## Fase 7 – Cliente Python
+
+**Objetivo:** cliente de consola que consume REST, SOAP con `zeep` y la fachada, con manejo legible de errores.
+
+**Depende de:** Fase 6. **Responsables:** C (código), P (pruebas).
+
+### F7-01 Login y menú (C)
+- [x] F7-01.1 Estructura del cliente, `requirements.txt` y configuración en `06_APLICACION_CLIENTE/configuracion/`
+- [x] F7-01.2 Login contra `POST auth/login`, token en memoria y rol visible
+- [x] F7-01.3 Menú de consola con las opciones de consulta y operación
+
+### F7-02 Consumo REST (C)
+- [x] F7-02.1 Consultas de motos y clientes: listar, ver, disponibilidad e historial
+- [x] F7-02.2 Operaciones de escritura permitidas según el rol
+
+### F7-03 Consumo SOAP con `zeep` (C)
+- [x] F7-03.1 Carga del WSDL por URL y operaciones de ventas
+- [x] F7-03.2 Operaciones de mantenimiento
+- [x] F7-03.3 Manejo legible de los `SoapFault`
+
+### F7-04 Venta completa por la fachada (C)
+- [x] F7-04.1 `POST venta-completa` desde el menú, con la respuesta consolidada
+- [x] F7-04.2 Consulta de venta e historial de mantenimiento por la fachada
+
+### F7-05 Documentación y pruebas (C, P)
+- [x] F7-05.1 README con instalación, configuración y uso del menú
+- [ ] F7-05.2 Demo de punta a punta con los tres servicios
+
+### F7-06 Cierre de la fase (L)
+- [ ] F7-06.1 Actualizar `CHANGELOG.md` con `[0.7.0]` y marcar la fase como cerrada
 
 ---
 
 ## Fases siguientes (por detallar al abrir cada una)
 
-- Fase 7 – Cliente Python
 - Fase 8 – Pruebas y evidencias de seguridad
 - Fase 9 – Documentación y sustentación

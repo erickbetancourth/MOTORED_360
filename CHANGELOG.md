@@ -4,6 +4,12 @@ Formato: Keep a Changelog. Versiones: 0.<fase>.0 al cerrar cada fase.
 ## [Sin publicar]
 
 ### Añadido
+- Fase 7: cliente de consola en Python con menú de sesión, REST, SOAP (`zeep`) y fachada.
+- Fase 7: `06_APLICACION_CLIENTE/configuracion/configuracion.json` y `requirements.txt` con `requests` y `zeep`.
+- Fase 7: manejo legible de los errores HTTP y de los `SoapFault` (mensaje y código equivalente).
+
+## [0.6.0] - 2026-12-04
+### Añadido
 - Fase 6: fachada en `/motored360/integracion/` con `POST venta-completa`, `GET ventas/{id}` y `GET motos/{id}/mantenimientos`.
 - Fase 6: adaptador SOAP a JSON que traduce los `SoapFault` a `{"error": ...}` con el código HTTP correspondiente.
 - Fase 6: orquestador del flujo de venta con las compensaciones de los pasos 4 y 5 y registro en bitácora.

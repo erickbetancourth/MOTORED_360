@@ -5,9 +5,9 @@ Base pública: `/motored360/integracion/`.
 
 ## Estado
 
-Fase 6: la fachada expone `POST venta-completa`, `GET ventas/{id}` y
-`GET motos/{id}/mantenimientos`, con el adaptador y las compensaciones de los
-pasos 4 y 5. Falta la confirmación del tester en Postman y Windows (F6-04).
+Fase 6 cerrada con la versión `[0.6.0]`: la fachada expone `POST venta-completa`,
+`GET ventas/{id}` y `GET motos/{id}/mantenimientos`, con el adaptador y las
+compensaciones de los pasos 4 y 5, verificadas en Windows.
 
 ## Rutas
 
