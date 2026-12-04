@@ -317,25 +317,25 @@ El repositorio se clona dentro de `htdocs`, `composer install` funciona, las tre
 **Depende de:** Fase 6. **Responsables:** C (código), P (pruebas).
 
 ### F7-01 Login y menú (C)
-- [ ] F7-01.1 Estructura del cliente, `requirements.txt` y configuración en `06_APLICACION_CLIENTE/configuracion/`
-- [ ] F7-01.2 Login contra `POST auth/login`, token en memoria y rol visible
-- [ ] F7-01.3 Menú de consola con las opciones de consulta y operación
+- [x] F7-01.1 Estructura del cliente, `requirements.txt` y configuración en `06_APLICACION_CLIENTE/configuracion/`
+- [x] F7-01.2 Login contra `POST auth/login`, token en memoria y rol visible
+- [x] F7-01.3 Menú de consola con las opciones de consulta y operación
 
 ### F7-02 Consumo REST (C)
-- [ ] F7-02.1 Consultas de motos y clientes: listar, ver, disponibilidad e historial
-- [ ] F7-02.2 Operaciones de escritura permitidas según el rol
+- [x] F7-02.1 Consultas de motos y clientes: listar, ver, disponibilidad e historial
+- [x] F7-02.2 Operaciones de escritura permitidas según el rol
 
 ### F7-03 Consumo SOAP con `zeep` (C)
-- [ ] F7-03.1 Carga del WSDL por URL y operaciones de ventas
-- [ ] F7-03.2 Operaciones de mantenimiento
-- [ ] F7-03.3 Manejo legible de los `SoapFault`
+- [x] F7-03.1 Carga del WSDL por URL y operaciones de ventas
+- [x] F7-03.2 Operaciones de mantenimiento
+- [x] F7-03.3 Manejo legible de los `SoapFault`
 
 ### F7-04 Venta completa por la fachada (C)
-- [ ] F7-04.1 `POST venta-completa` desde el menú, con la respuesta consolidada
-- [ ] F7-04.2 Consulta de venta e historial de mantenimiento por la fachada
+- [x] F7-04.1 `POST venta-completa` desde el menú, con la respuesta consolidada
+- [x] F7-04.2 Consulta de venta e historial de mantenimiento por la fachada
 
 ### F7-05 Documentación y pruebas (C, P)
-- [ ] F7-05.1 README con instalación, configuración y uso del menú
+- [x] F7-05.1 README con instalación, configuración y uso del menú
 - [ ] F7-05.2 Demo de punta a punta con los tres servicios
 
 ### F7-06 Cierre de la fase (L)
