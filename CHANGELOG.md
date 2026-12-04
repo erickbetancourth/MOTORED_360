@@ -3,6 +3,7 @@ Formato: Keep a Changelog. Versiones: 0.<fase>.0 al cerrar cada fase.
 
 ## [Sin publicar]
 
+## [0.7.0] - 2026-12-04
 ### Añadido
 - Fase 7: cliente de consola en Python con menú de sesión, REST, SOAP (`zeep`) y fachada.
 - Fase 7: `06_APLICACION_CLIENTE/configuracion/configuracion.json` y `requirements.txt` con `requests` y `zeep`.
