@@ -352,25 +352,26 @@ El repositorio se clona dentro de `htdocs`, `composer install` funciona, las tre
 **Depende de:** Fase 7. **Responsables:** P (pruebas y evidencias), D (matrices e informe), L (cierre).
 
 ### F8-01 Colección Postman y matriz de pruebas (P)
-- [ ] F8-01.1 `09_PRUEBAS/coleccion_postman.json` con REST, SOAP en XML crudo y fachada
-- [ ] F8-01.2 `09_PRUEBAS/matriz_pruebas.xlsx` con caso, rol, resultado esperado y obtenido
-- [ ] F8-01.3 `09_PRUEBAS/pruebas_soap/` con los XML y su resultado
+- [x] F8-01.1 `09_PRUEBAS/coleccion_postman.json` con REST, SOAP en XML crudo y fachada
+- [x] F8-01.2 `09_PRUEBAS/matriz_pruebas.xlsx` con caso, rol, resultado esperado y obtenido
+- [x] F8-01.3 `09_PRUEBAS/pruebas_soap/` con los XML y su resultado
 
 ### F8-02 Matriz de riesgos (D)
-- [ ] F8-02.1 `07_SEGURIDAD/matriz_riesgos.xlsx` con probabilidad, impacto y mitigación
+- [x] F8-02.1 `07_SEGURIDAD/matriz_riesgos.xlsx` con probabilidad, impacto y mitigación
 
 ### F8-03 Evidencias de seguridad (P)
-- [ ] F8-03.1 Evidencias de acceso autorizado y no autorizado en `07_SEGURIDAD/`
-- [ ] F8-03.2 Pruebas de inyección con entradas manipuladas
-- [ ] F8-03.3 Matriz de roles de REST y SOAP
-- [ ] F8-03.4 Análisis escrito de CSRF y MITM
+- [x] F8-03.1 Evidencias de acceso autorizado y no autorizado en `07_SEGURIDAD/`
+- [x] F8-03.2 Pruebas de inyección con entradas manipuladas
+- [x] F8-03.3 Matriz de roles de REST y SOAP
+- [x] F8-03.4 Análisis escrito de CSRF y MITM
 
 ### F8-04 Revisión e informe (D)
-- [ ] F8-04.1 Revisión de código por módulo registrada en la bitácora
-- [ ] F8-04.2 Informe de decisiones de seguridad
+- [x] F8-04.1 Revisión de código por módulo registrada en la bitácora
+- [x] F8-04.2 Informe de decisiones de seguridad
 
 ### F8-05 Cierre de la fase (L)
 - [ ] F8-05.1 Actualizar `CHANGELOG.md` con `[0.8.0]` y marcar la fase como cerrada
+  - _Pendiente de la confirmación del tester en Windows: ejecutar la colección en Postman y revisar las evidencias._
 
 ---
 

@@ -1,0 +1,2 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:tns="http://motored360.local/soap">  <soapenv:Body>    <tns:cancelarVenta>      <ventaId>1</ventaId>
+    </tns:cancelarVenta>  </soapenv:Body></soapenv:Envelope>
