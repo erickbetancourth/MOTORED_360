@@ -2,8 +2,8 @@
 
 Cada fase solo depende de fases anteriores (SDD, sección 14). Marcar con `[x]` al terminar y registrar en `CHANGELOG.md`.
 
-**Fase en curso:** Fase 5 – Servicio SOAP y WSDL
-**Depende de:** Fase 0 a Fase 4
+**Fase en curso:** Fase 6 – Integración
+**Depende de:** Fase 0 a Fase 5
 **Responsables:** SDD y logística (L), Construcción con agentes de IA (C), Pruebas (P), Documentación (D)
 
 > Fase 0 cerrada el 30 de noviembre de 2026 con la versión `[0.0.0]`. Queda pendiente fusionar
@@ -13,6 +13,7 @@ Cada fase solo depende de fases anteriores (SDD, sección 14). Marcar con `[x]` 
 > Fase 2 cerrada el 1 de diciembre de 2026 con la versión `[0.2.0]`, verificada en Windows.
 > Fase 3 cerrada el 2 de diciembre de 2026 con la versión `[0.3.0]`, verificada en Windows.
 > Fase 4 cerrada el 3 de diciembre de 2026 con la versión `[0.4.0]`, verificada en Windows.
+> Fase 5 cerrada el 4 de diciembre de 2026 con la versión `[0.5.0]`, verificada en Windows.
 
 ---
 
@@ -267,18 +268,48 @@ El repositorio se clona dentro de `htdocs`, `composer install` funciona, las tre
 
 ### F5-04 Documentación y pruebas (C, P)
 - [x] F5-04.1 README con la tabla de operaciones y XML de ejemplo en `ejemplos_xml/`
-- [ ] F5-04.2 Pruebas en Postman con XML crudo: éxito, `Client.Autenticacion`, `Client.Autorizacion`, `Client.Validacion` y `Client.NoEncontrado`
+- [x] F5-04.2 Pruebas en Postman con XML crudo: éxito, `Client.Autenticacion`, `Client.Autorizacion`, `Client.Validacion` y `Client.NoEncontrado`
+  - _Confirmadas por el tester en Windows el 4 de diciembre de 2026._
 
 ### F5-05 Cierre de la fase (L)
-- [ ] F5-05.1 Verificar en Windows que la cabecera `Authorization` llega al servicio SOAP
-- [ ] F5-05.2 Actualizar `CHANGELOG.md` con `[0.5.0]` y marcar la fase como cerrada
+- [x] F5-05.1 Verificar en Windows que la cabecera `Authorization` llega al servicio SOAP
+- [x] F5-05.2 Actualizar `CHANGELOG.md` con `[0.5.0]` y marcar la fase como cerrada
+
+---
+
+## Fase 6 – Integración
+
+**Objetivo:** fachada con el adaptador SOAP a JSON y el orquestador del flujo de venta, con las compensaciones de los pasos 4 y 5.
+
+**Depende de:** Fase 5. **Responsables:** C (código), D (diagramas), P (pruebas).
+
+### F6-01 Fachada y adaptador (C)
+- [ ] F6-01.1 `08_INTEGRACION/orquestacion/index.php` enruta `POST venta-completa`, `GET ventas/{id}` y `GET motos/{id}/mantenimientos`
+- [ ] F6-01.2 El adaptador convierte las respuestas XML del SOAP a JSON
+- [ ] F6-01.3 Los `SoapFault` se traducen a `{"error": ...}` con el código HTTP correspondiente
+- [ ] F6-01.4 La fachada reenvía el mismo JWT a REST y a SOAP
+
+### F6-02 Orquestación del flujo de venta (C)
+- [ ] F6-02.1 Flujo feliz de los seis pasos: cliente, disponibilidad, `registrarVenta`, `descontar`, `confirmarVenta` y respuesta consolidada
+- [ ] F6-02.2 Falla el descuento: `cancelarVenta` y registro del error en bitácora
+- [ ] F6-02.3 Falla la confirmación: `reponer`, `cancelarVenta` y registro del error en bitácora
+
+### F6-03 Documentación y diagramas (D)
+- [ ] F6-03.1 README de `08_INTEGRACION` con rutas, flujo de venta y tabla de compensaciones
+- [ ] F6-03.2 Diagrama de orquestación en `08_INTEGRACION/diagramas/`
+- [ ] F6-03.3 Diagrama de coreografía como representación, sin implementar
+
+### F6-04 Pruebas (P)
+- [ ] F6-04.1 Postman: flujo feliz con la respuesta JSON consolidada
+- [ ] F6-04.2 Postman: fallo provocado en el paso 4 y en el paso 5, con la venta compensada y la bitácora registrada
+
+### F6-05 Cierre de la fase (L)
+- [ ] F6-05.1 Actualizar `CHANGELOG.md` con `[0.6.0]` y marcar la fase como cerrada
 
 ---
 
 ## Fases siguientes (por detallar al abrir cada una)
 
-- Fase 6 – Integración
-- Fase 6 – Integración
 - Fase 7 – Cliente Python
 - Fase 8 – Pruebas y evidencias de seguridad
 - Fase 9 – Documentación y sustentación
