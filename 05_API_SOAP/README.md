@@ -6,9 +6,9 @@ Base pública: `/motored360/soap/`.
 
 ## Estado
 
-Fase 5: las ocho operaciones de la sección 10 del SDD están construidas. Faltan
-las pruebas en Postman (F5-04.2) y la verificación de la cabecera `Authorization`
-en Windows (F5-05.1).
+Fase 5 cerrada con la versión `[0.5.0]`: las ocho operaciones de la sección 10
+del SDD están construidas y probadas en Postman con XML crudo, y la cabecera
+`Authorization` se verificó en Windows.
 
 ## Estructura
 

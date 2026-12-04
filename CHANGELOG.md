@@ -3,6 +3,7 @@ Formato: Keep a Changelog. Versiones: 0.<fase>.0 al cerrar cada fase.
 
 ## [Sin publicar]
 
+## [0.5.0] - 2026-12-04
 ### Añadido
 - Fase 5: `servicio.wsdl` rpc/literal escrito a mano con las ocho operaciones de Ventas y Mantenimiento.
 - Fase 5: operaciones SOAP `registrarVenta`, `confirmarVenta`, `cancelarVenta`, `consultarVenta` y `listarVentas`.
@@ -11,6 +12,10 @@ Formato: Keep a Changelog. Versiones: 0.<fase>.0 al cerrar cada fase.
 
 ### Cambiado
 - `confirmarVenta` solo cambia el estado: el descuento de stock lo hace REST `descontar` en el flujo integrado (SDD §8.5 y §19.10).
+
+### Corregido
+- El WSDL declara `elementFormDefault="unqualified"` para que las respuestas SOAP usen elementos sin prefijo, como los ejemplos del README.
+- `registrarCita` rechaza fechas imposibles (mes 13, día 40) en lugar de dejar que `DateTimeImmutable` las normalice a otra fecha.
 
 ## [0.4.0] - 2026-12-03
 ### Añadido
