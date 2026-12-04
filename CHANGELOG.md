@@ -3,6 +3,7 @@ Formato: Keep a Changelog. Versiones: 0.<fase>.0 al cerrar cada fase.
 
 ## [Sin publicar]
 
+## [0.6.0] - 2026-12-04
 ### Añadido
 - Fase 6: fachada en `/motored360/integracion/` con `POST venta-completa`, `GET ventas/{id}` y `GET motos/{id}/mantenimientos`.
 - Fase 6: adaptador SOAP a JSON que traduce los `SoapFault` a `{"error": ...}` con el código HTTP correspondiente.
