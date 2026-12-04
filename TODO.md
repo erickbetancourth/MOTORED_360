@@ -284,20 +284,20 @@ El repositorio se clona dentro de `htdocs`, `composer install` funciona, las tre
 **Depende de:** Fase 5. **Responsables:** C (código), D (diagramas), P (pruebas).
 
 ### F6-01 Fachada y adaptador (C)
-- [ ] F6-01.1 `08_INTEGRACION/orquestacion/index.php` enruta `POST venta-completa`, `GET ventas/{id}` y `GET motos/{id}/mantenimientos`
-- [ ] F6-01.2 El adaptador convierte las respuestas XML del SOAP a JSON
-- [ ] F6-01.3 Los `SoapFault` se traducen a `{"error": ...}` con el código HTTP correspondiente
-- [ ] F6-01.4 La fachada reenvía el mismo JWT a REST y a SOAP
+- [x] F6-01.1 `08_INTEGRACION/orquestacion/index.php` enruta `POST venta-completa`, `GET ventas/{id}` y `GET motos/{id}/mantenimientos`
+- [x] F6-01.2 El adaptador convierte las respuestas XML del SOAP a JSON
+- [x] F6-01.3 Los `SoapFault` se traducen a `{"error": ...}` con el código HTTP correspondiente
+- [x] F6-01.4 La fachada reenvía el mismo JWT a REST y a SOAP
 
 ### F6-02 Orquestación del flujo de venta (C)
-- [ ] F6-02.1 Flujo feliz de los seis pasos: cliente, disponibilidad, `registrarVenta`, `descontar`, `confirmarVenta` y respuesta consolidada
-- [ ] F6-02.2 Falla el descuento: `cancelarVenta` y registro del error en bitácora
-- [ ] F6-02.3 Falla la confirmación: `reponer`, `cancelarVenta` y registro del error en bitácora
+- [x] F6-02.1 Flujo feliz de los seis pasos: cliente, disponibilidad, `registrarVenta`, `descontar`, `confirmarVenta` y respuesta consolidada
+- [x] F6-02.2 Falla el descuento: `cancelarVenta` y registro del error en bitácora
+- [x] F6-02.3 Falla la confirmación: `reponer`, `cancelarVenta` y registro del error en bitácora
 
 ### F6-03 Documentación y diagramas (D)
-- [ ] F6-03.1 README de `08_INTEGRACION` con rutas, flujo de venta y tabla de compensaciones
-- [ ] F6-03.2 Diagrama de orquestación en `08_INTEGRACION/diagramas/`
-- [ ] F6-03.3 Diagrama de coreografía como representación, sin implementar
+- [x] F6-03.1 README de `08_INTEGRACION` con rutas, flujo de venta y tabla de compensaciones
+- [x] F6-03.2 Diagrama de orquestación en `08_INTEGRACION/diagramas/`
+- [x] F6-03.3 Diagrama de coreografía como representación, sin implementar
 
 ### F6-04 Pruebas (P)
 - [ ] F6-04.1 Postman: flujo feliz con la respuesta JSON consolidada
